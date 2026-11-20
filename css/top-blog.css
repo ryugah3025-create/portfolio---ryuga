@@ -1,14 +1,9 @@
-/* TOPのBLOGセクション（Figma「top_BLOGセクション1・2」）
-   左上「BLOG」・右上「記事一覧」の下に案内文、さらにその下に紙が1枚ずつ落ちてきて
-   少し傾いて重なって止まる（最新の記事を3件まで）。矢印で、どれを手前にするか切り替えられる（js/top-blog.js） */
 .top-blog {
   background: #fff;
 }
-
 .top-blog-pin {
   height: auto;
 }
-
 .top-blog-sticky {
   position: relative;
   width: 100%;
@@ -18,8 +13,6 @@
   background: #fff;
   container-type: inline-size;
 }
-
-/* 見出し行（BLOG／記事一覧）と、その下の案内文。縦に並べる（titleの大きさが変わっても重ならない） */
 .top-blog-top {
   position: absolute;
   left: 0;
@@ -31,11 +24,8 @@
   flex-direction: column;
   align-items: center;
   gap: min(0.6cqw, 0.6vh);
-  /* 「BLOG」と同じ基準サイズ。WORKS・ABOUTの見出しと同じ（Figma: 120px／1600px幅） */
   --top-blog-title-fs: min(clamp(48px, 10vw, 128px), 14vh);
 }
-
-/* 幅は他セクション（WORKS・ABOUTなど）の.contentと同じにする */
 .top-blog-head {
   width: 100%;
   max-width: 1072px;
@@ -45,13 +35,11 @@
   align-items: flex-start;
   justify-content: space-between;
 }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .top-blog-head {
     padding: 0 16px;
   }
 }
-
-/* 「BLOG」：塗りつぶしの黒文字（WORKS・ABOUTの見出しと同じ大きさ） */
 .top-blog-title {
   margin: 0;
   font-family: "Itim", cursive;
@@ -61,8 +49,6 @@
   white-space: nowrap;
   color: #000;
 }
-
-/* 「記事一覧」：一覧ページへのリンク。サイズ・ホバーともWORKS「もっとみる」と揃える */
 .top-blog-list-link {
   position: relative;
   display: block;
@@ -94,8 +80,6 @@
     transform: scaleX(1);
   }
 }
-
-/* 案内文（Figma: 34px／1600px幅） */
 .top-blog-lead {
   width: min(44cqw, 600px);
   margin: 0;
@@ -106,20 +90,16 @@
   text-align: center;
   color: #000;
 }
-
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .top-blog-top {
     gap: 10px;
   }
   .top-blog-lead {
     width: 100%;
     padding: 0 16px;
-    /* PCの時の式(2.2cqw)だと小さすぎて読みにくいため、スマホは大きめの式にする */
     font-size: clamp(17px, 4.6vw, 22px);
   }
 }
-
-/* 紙を置く場所。位置はここでは決めず、js/top-blog.js が3枚それぞれに決める */
 .top-blog-track {
   position: absolute;
   inset: 0;
@@ -128,34 +108,29 @@
   padding: 0;
   list-style: none;
 }
-
 .top-blog-item {
   position: absolute;
   left: 0;
   top: 0;
-  width: min(32vw, 50vh * 0.562);
-  aspect-ratio: 424 / 754;
+  width: min(32vw, 28.1vh);
+  aspect-ratio: 424/754;
   container-type: inline-size;
-  background: url("/images/blog/card.webp") center / 100% 100% no-repeat;
+  background: url("/images/blog/card.webp") center/100% 100% no-repeat;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
   color: #6a6666;
   opacity: 0;
   will-change: transform, opacity;
 }
-
 .top-blog-item * {
   font-family: "Zen Kurenaido", sans-serif;
   font-style: normal;
 }
-
 .top-blog-hit {
   position: absolute;
   inset: 0;
   color: inherit;
   text-decoration: none;
 }
-
-/* 記事の日付：左上 */
 .top-blog-date {
   position: absolute;
   left: 3.3cqw;
@@ -170,8 +145,6 @@
   display: block;
   font-size: 4.7cqw;
 }
-
-/* 記事のタイトル：中央 */
 .top-blog-card-title {
   position: absolute;
   left: 3.3cqw;
@@ -181,8 +154,6 @@
   line-height: 2.4;
   text-align: center;
 }
-
-/* 「みる」：右下 */
 .top-blog-card-more {
   position: absolute;
   right: 3.3cqw;
@@ -190,21 +161,13 @@
   font-size: 11.8cqw;
   line-height: 1;
 }
-
-
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .top-blog-item {
-    /* 58vwだと、傾いた左右のカードが画面の外にはみ出し、.top-blog-stickyのoverflow:hiddenで
-       見切れてしまっていたため、画面内に収まる幅まで小さくする */
-    width: min(46vw, 50vh * 0.562);
+    width: min(46vw, 28.1vh);
   }
 }
-
-/* 左右の矢印（クリックで記事が切り替わる）。背景になじむ半透明にして、奥の記事と重なっても見えるようにする。
-   ゆっくり左右に動いて、クリックできることを伝える */
 .top-blog-arrow {
   position: absolute;
-  /* カード（手前の1枚）の縦中央に水平線を合わせる（js/top-blog.js の SLOTS[0].y と同じ値） */
   top: 66%;
   z-index: 3;
   width: 96px;
@@ -241,24 +204,39 @@
   color: #000;
   animation-play-state: paused;
 }
+
 @keyframes top-blog-nudge-left {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-10px); }
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10px);
+  }
 }
 @keyframes top-blog-nudge-right {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(10px); }
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .top-blog-arrow { animation: none; }
+  .top-blog-arrow {
+    animation: none;
+  }
 }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .top-blog-arrow {
     width: 68px;
     height: 68px;
     margin-top: -34px;
     font-size: 30px;
   }
-  .top-blog-arrow.is-prev { left: 2vw; }
-  .top-blog-arrow.is-next { right: 2vw; }
+  .top-blog-arrow.is-prev {
+    left: 2vw;
+  }
+  .top-blog-arrow.is-next {
+    right: 2vw;
+  }
 }

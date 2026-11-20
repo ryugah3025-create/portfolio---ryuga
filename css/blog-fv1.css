@@ -1,5 +1,3 @@
-/* BLOG ファーストビュー（blog_FV1）
-   「blog」→テキスト→中央に画像がポンと出る。ローダー中は is-loading で一時停止する */
 .blog-fv1 {
   width: 100%;
   min-height: 100vh;
@@ -43,6 +41,7 @@
   width: 320px;
   height: auto;
 }
+
 @keyframes blog-fv1-fade-up {
   0% {
     opacity: 0;
@@ -76,9 +75,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .blog-fv1-title,
-  .blog-fv1-lead,
-  .blog-fv1-image {
+  .blog-fv1-title, .blog-fv1-lead, .blog-fv1-image {
     animation: none;
     opacity: 1;
     transform: none;
