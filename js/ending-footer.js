@@ -29,7 +29,13 @@
   gsap.set(bars, { opacity: 0 });
 
   var played = false;
+  // ローディング画面が出ている間に再生してしまわないよう、画面が見えてから再生する
+  // （送信完了ページのように、開いた時点でフッターが画面に入っているページのため）
   function play() {
+    if (typeof window.onSiteReady === "function") window.onSiteReady(playNow);
+    else playNow();
+  }
+  function playNow() {
     if (played) return;
     played = true;
 

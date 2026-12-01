@@ -1,0 +1,372 @@
+@use "responsive" as *;
+
+// CONTACT（お問い合わせ：contact/index.php、送信完了：contact/thanks/index.php）
+// フォームの送信は SSGform。見出しはWORKS・ABOUTと同じ Itim、案内文はBLOGと同じ手書き風フォント
+
+$font-hand: "Zen Kurenaido", sans-serif;
+$font-jp: "Noto Sans JP", sans-serif;
+
+.contact {
+  // 画面下に固定したヘッダー（ロゴ・おしながき）と、最後の入力欄・ボタンが重ならないよう下を広めに空ける
+  margin: 0;
+  padding: 120px 0 200px;
+
+  @include sp {
+    padding: 80px 0 140px;
+  }
+
+  * {
+    font-family: $font-jp;
+  }
+
+  .content {
+    max-width: 1200px;
+  }
+
+  // ---- 見出し・案内文 ----
+  &-head {
+    text-align: center;
+  }
+
+  &-title {
+    font-family: "Itim", cursive;
+    font-weight: 400;
+    font-size: clamp(48px, 10vw, 128px);
+    line-height: 1;
+    color: #000;
+  }
+
+  &-lead {
+    margin-top: 32px;
+    font-family: $font-hand;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.9;
+
+    @include sp {
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    a {
+      font-family: inherit;
+      color: #000;
+    }
+  }
+
+  // ---- LINEで相談 ----
+  &-line {
+    margin-top: 56px;
+    text-align: center;
+
+    @include sp {
+      margin-top: 40px;
+    }
+
+    &-text {
+      font-family: $font-hand;
+      font-size: 16px;
+    }
+
+    // TOPのABOUT「VIEW MORE」（sass/_about.scss の .about-more-large）と同じ見た目。
+    // 文字を手描きの線で囲み、乗せると線が太くなる。線の位置・大きさも同じ比率(em)にしている
+    &-btn {
+      display: inline-block;
+      margin-top: 0.9em;
+      font-size: clamp(28px, 4.4vw, 56px);
+      line-height: 1.36;
+      color: #000;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &-text {
+        position: relative;
+        display: inline-block;
+        font-family: 'Itim', 'Noto Sans JP', sans-serif;
+      }
+
+      // VIEW MOREの線は「文字幅＋左右0.58em」なので、文字数が違っても同じ囲み方になるよう幅を合わせる
+      &-line {
+        position: absolute;
+        left: -0.58em;
+        top: -0.4em;
+        width: calc(100% + 1.16em);
+        height: 2.3em;
+        overflow: visible;
+        pointer-events: none;
+
+        path {
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          vector-effect: non-scaling-stroke;
+          transition: stroke-width 0.3s ease;
+        }
+      }
+
+      // js/contact.js が線を描く準備をしたら（is-ready）、画面に入ったとき（is-drawn）に描いていく
+      &.is-ready &-line path {
+        transition: stroke-dashoffset 1.8s ease-in-out, stroke-width 0.3s ease;
+      }
+
+      @media (hover: hover) {
+        &:hover &-line path {
+          stroke-width: 3;
+        }
+      }
+    }
+  }
+
+  // ---- フォーム ----
+  &-form {
+    margin-top: 96px;
+
+    @include sp {
+      margin-top: 64px;
+    }
+  }
+
+  &-way {
+    margin-bottom: 40px;
+    font-family: $font-hand;
+    font-size: clamp(22px, 3vw, 28px);
+    text-align: center;
+
+    @include sp {
+      margin-bottom: 24px;
+    }
+  }
+
+  &-field {
+    min-width: 0;
+    border: 0;
+
+    & + & {
+      margin-top: 28px;
+
+      @include sp {
+        margin-top: 24px;
+      }
+    }
+
+    > label,
+    > legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: 700;
+
+      @include sp {
+        font-size: 15px;
+      }
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #000;
+      border-radius: 0;
+      background: #fff;
+      color: #000;
+      // iOSで入力時に画面が拡大されないよう16px以上にする
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: box-shadow 0.2s ease;
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
+      }
+
+      &::placeholder {
+        color: #999;
+      }
+    }
+
+    select {
+      padding-right: 40px;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center / 12px 8px no-repeat;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  &-req {
+    padding: 2px 8px;
+    background: #000;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  // ラジオボタン（ご相談内容）
+  &-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    @include sp {
+      gap: 8px;
+    }
+  }
+
+  &-choice {
+    position: relative;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    span {
+      display: block;
+      padding: 10px 20px;
+      border: 1px solid #000;
+      border-radius: 999px;
+      font-size: 15px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      @include sp {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+    }
+
+    input:checked + span {
+      background: #000;
+      color: #fff;
+    }
+
+    input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  // プライバシーポリシーへの同意
+  &-agree {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 40px;
+    font-size: 15px;
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      height: 20px;
+      accent-color: #000;
+      cursor: pointer;
+    }
+
+    a {
+      color: #000;
+    }
+  }
+
+  // 送信ボタン。ホバーでWORKS「View more」と同じ手書き風の下線が出る
+  &-submit {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 32px auto 0;
+    padding: 18px 0;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    @include sp {
+      max-width: 240px;
+      padding: 16px 0;
+      font-size: 16px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: #fff;
+        color: #000;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+  }
+
+}
+
+// ---- 送信完了ページ（contact/thanks/）----
+// 最後の「終わり」フッター（sass/_ending.scss）を「ありがとう。」にして、その下に小さく案内文を出す。
+// 位置・大きさは、_ending.scss と同じくデザイン上のpx(--x/--y/--w/--fs)で指定する
+// （PCは幅1603、SPは幅375のキャンバス基準）。「終わり」より文字数が多いぶん、文字を小さくし、
+// 案内文が入るよう顔を少し下げている
+footer.ending.ending--thanks {
+  .ending-title {
+    // 「。」の右側の余白ぶん、見た目の中央に合わせて少し左に寄せている
+    --x: 160;
+    --y: 30;
+    --fs: 240;
+
+    @include sp {
+      --x: 30;
+      --y: 0;
+      --fs: 58;
+    }
+  }
+
+  .ending-note {
+    --x: 0;
+    --y: 330;
+    --fs: 30;
+    position: absolute;
+    left: 0;
+    top: calc(var(--y) / var(--cw) * 100cqw);
+    width: 100%;
+    margin: 0;
+    font-family: "Zen Kurenaido", sans-serif;
+    font-size: max(calc(var(--fs) / var(--cw) * 100cqw), 12px);
+    line-height: 1.8;
+    text-align: center;
+
+    @include sp {
+      --y: 82;
+      --fs: 12;
+    }
+
+    a {
+      font-family: inherit;
+      color: inherit;
+    }
+  }
+
+  .ending-face {
+    --y: 560;
+
+    @include sp {
+      --x: 102;
+      --y: 190;
+      --w: 171;
+    }
+  }
+}

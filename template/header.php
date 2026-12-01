@@ -35,6 +35,8 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
     // コンテナクエリ(cqw等)に未対応の古いブラウザでは、動きのある演出をやめて、読める静的レイアウトにする
     try { if (!(window.CSS && CSS.supports && CSS.supports("container-type", "inline-size"))) document.documentElement.classList.add("no-cq"); } catch (e) { document.documentElement.classList.add("no-cq"); }
   </script>
+  <!-- アクセス解析（GA4）。測定IDは js/analytics.js で設定する -->
+  <script src="/js/analytics.js?v=<?php echo @filemtime(dirname(__FILE__) . '/../js/analytics.js'); ?>" async></script>
   <title><?php echo $e($title); ?></title>
   <meta name="description" content="<?php echo $e($description); ?>">
   <meta name="author" content="原龍我">
@@ -132,7 +134,7 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
           <li><a href="/blog/index.php">BLOG</a></li>
           <li><a href="/works/index.php">WORKS</a></li>
           <li><a href="/about/index.php">ABOUT</a></li>
-          <li><a href="https://lin.ee/VNnLIPN">CONTACT</a></li>
+          <li><a href="/contact/">CONTACT</a></li>
         </ul>
       </nav>
       <button type="button" class="hamburger" aria-expanded="false" aria-controls="h-menu">
