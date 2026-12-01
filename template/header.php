@@ -108,14 +108,11 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
   <meta name="google-site-verification" content="lKjqW3PWf9S9KvQqd0ea0NKJ5qeZnhNZL8Jy5d_ZMCA" />
 
   <!-- css -->
-  <link rel="icon" href="/../images/favicon.ico">
+  <link rel="icon" href="/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@1,100&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital@1&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Rock+3D&display=swap" rel="stylesheet">
   <!-- BLOG記事一覧用フォント（手書き風の本文・タイトル） -->
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -123,6 +120,7 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
   <link href="https://fonts.googleapis.com/css2?family=Itim&family=Jeju+Myeongjo&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/reset.css">
   <link rel="stylesheet" href="/css/style.css?v=<?php echo @filemtime(dirname(__FILE__) . '/../css/style.css'); ?>">
+<?php if (!empty($useWpHead) && function_exists('wp_head')) { wp_head(); } // WordPress連携ページ（contact）用。<head>の中で出力する ?>
 </head>
 
 <body<?php echo isset($bodyClass) && $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass, ENT_QUOTES) . '"' : ''; ?>>
