@@ -20,9 +20,9 @@
         <div class="mv-stage" id="js-mv-stage">
           <div class="mv-character" id="js-mv-character">
             <div class="mv-character-clip" id="js-mv-character-clip">
-              <img class="mv-face is-active" data-face="0" src="/images/mv-face-0.png" alt="原龍我">
-              <img class="mv-face" data-face="1" src="/images/mv-face-1.png" alt="" aria-hidden="true">
-              <img class="mv-face mv-face--wide" data-face="2" src="/images/mv-face-2.png" alt="" aria-hidden="true">
+              <img class="mv-face is-active" data-face="0" src="/images/mv-face-0.png" alt="原龍我" width="760" height="1048" fetchpriority="high" decoding="async">
+              <img class="mv-face" data-face="1" src="/images/mv-face-1.png" alt="" aria-hidden="true" width="1198" height="1686" decoding="async">
+              <img class="mv-face mv-face--wide" data-face="2" src="/images/mv-face-2.png" alt="" aria-hidden="true" width="588" height="559" decoding="async">
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@
           <div class="about-canvas">
 
             <div class="about-face" id="js-about-face">
-              <img src="/images/about-face.png" alt="原 龍我の似顔絵">
+              <img src="/images/about-face.png" alt="原 龍我の似顔絵" width="364" height="512" loading="lazy" decoding="async">
             </div>
 
             <svg class="about-lines" id="js-about-lines" viewBox="90 380 1390 980" aria-hidden="true">

@@ -29,9 +29,9 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="hAGOLLi0ZvKt7l-WBL4chh_gPCnR8i3pdKFLtXzN_D4" />
   <script>
-    // ローディングが終わるまでは、ページ中身のアニメーションを止めておく（site-loader.js が終わったら外す。万一のため30秒で外す）
+    // ローディングが終わるまでは、ページ中身のアニメーションを止めておく（site-loader.js が終わったら外す。万一のため10秒で外す）
     document.documentElement.classList.add("is-loading");
-    window.setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 30000);
+    window.setTimeout(function () { document.documentElement.classList.remove("is-loading"); }, 10000);
     // コンテナクエリ(cqw等)に未対応の古いブラウザでは、動きのある演出をやめて、読める静的レイアウトにする
     try { if (!(window.CSS && CSS.supports && CSS.supports("container-type", "inline-size"))) document.documentElement.classList.add("no-cq"); } catch (e) { document.documentElement.classList.add("no-cq"); }
   </script>
@@ -109,13 +109,11 @@ $e = function ($v) { return htmlspecialchars($v, ENT_QUOTES, 'UTF-8'); };
   <link rel="icon" href="/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@1,100&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lato:ital@1&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Rock+3D&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@1,100;1,400&display=swap" rel="stylesheet">
   <!-- BLOG記事一覧用フォント（手書き風の本文・タイトル） -->
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
   <!-- TOPファーストビュー用フォント -->
-  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Jeju+Myeongjo&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/reset.css">
   <link rel="stylesheet" href="/css/style.css?v=<?php echo @filemtime(dirname(__FILE__) . '/../css/style.css'); ?>">
 <?php if (!empty($useWpHead) && function_exists('wp_head')) { wp_head(); } // WordPress連携ページ（contact）用。<head>の中で出力する ?>
