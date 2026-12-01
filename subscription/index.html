@@ -492,6 +492,7 @@
     .js .result.is-active { opacity: 1; visibility: visible; }
     .chart { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius); }
     .chart-industry { font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .chart-plan { margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
     .chart-metric { margin-top: 24px; font-size: 18px; font-weight: 700; line-height: 1.5; }
     .chart-total { margin-top: 4px; font-size: clamp(72px, 9vw, 104px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
     .chart-total small { font-size: .5em; }
@@ -977,25 +978,27 @@
         <div class="reveal" id="js-results">
           <div class="results">
             <div class="result is-active" data-industry="医療関係">
-              <figure class="chart" role="img" aria-label="医療関係、検索からの訪問数。運用前1.0倍、現在1.8倍。">
+              <figure class="chart" role="img" aria-label="医療関係（運用サービスを契約中）、検索からの訪問数。運用前1.0倍、現在1.4倍。">
                 <div>
                   <p class="chart-industry">医療関係</p>
+                  <p class="chart-plan">運用サービスを契約中</p>
                   <p class="chart-metric">検索からの訪問数</p>
-                  <p class="chart-total">1.8<small>倍</small></p>
+                  <p class="chart-total">1.4<small>倍</small></p>
                 </div>
                 <div class="chart-body">
                   <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
                     <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
-                    <div class="bar bar--now" style="--v:1.8"><span class="bar-fill"></span><span class="bar-value">1.8倍</span><span class="bar-name">現在</span></div>
+                    <div class="bar bar--now" style="--v:1.4"><span class="bar-fill"></span><span class="bar-value">1.4倍</span><span class="bar-name">現在</span></div>
                   </div></div>
                 </div>
               </figure>
               <p class="result-note">※3ヶ月時点での計測結果になります</p>
             </div>
             <div class="result" data-industry="広告関係">
-              <figure class="chart" role="img" aria-label="広告関係、検索からの訪問数。運用前1.0倍、現在2.5倍。">
+              <figure class="chart" role="img" aria-label="広告関係（運用パートナーを契約中）、検索からの訪問数。運用前1.0倍、現在2.5倍。">
                 <div>
                   <p class="chart-industry">広告関係</p>
+                  <p class="chart-plan">運用パートナーを契約中</p>
                   <p class="chart-metric">検索からの訪問数</p>
                   <p class="chart-total">2.5<small>倍</small></p>
                 </div>
