@@ -12,7 +12,7 @@
         <!-- 表示の順番（Figma「TOPファーストビュー1」）：①顔が画面の下から半分覗き込んでくる → ②「原龍我」が上から1文字ずつ降ってくる → ③「webのことなら」が現れる -->
         <div class="mv-copy">
           <p class="mv-copy-sub" id="js-mv-sub"><span class="mv-swap">webのことなら</span></p>
-          <h1 class="mv-copy-title"><span class="mv-copy-title-inner" id="js-mv-title-inner"><span class="mv-swap" id="js-mv-title-text"><span class="mv-char">原</span><span class="mv-char">龍</span><span class="mv-char">我</span></span></span></h1>
+          <h1 class="mv-copy-title"><span class="mv-copy-title-inner" id="js-mv-title-inner"><span class="mv-swap" id="js-mv-title-text"><span class="mv-char">原</span><span class="mv-char">龍</span><span class="mv-char">我</span></span></span><span class="mv-seo-text">｜東京のホームページ制作・Web制作・Web運用</span></h1>
         </div>
         <!-- キャラクター。フッターの顔と同じように、画面の一番下に据える。クリックすると、顔とテキストがランダムに変わる（js/mv-click.js）。
              1枚目(data-face=0)が通常の顔。最初は下半分（あご）が隠れている(内側のjs-mv-character-clipをtranslateYで下げている)。
