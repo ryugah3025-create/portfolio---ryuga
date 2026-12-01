@@ -1,6 +1,6 @@
 <?php include ( dirname(__FILE__) . '/../wp/wp-load.php'); ?>
-<?php wp_head(); ?>
 <?php
+$useWpHead = true; // wp_head()/wp_footer() は header.php / footer.php の中で出力する
 $pageTitle = 'CONTACT｜お問い合わせ | 原龍我（ハラリュウガ）';
 $pageDescription = 'ホームページ制作・Web制作・Web運用のご相談、お見積りは、原龍我（ハラリュウガ）までお気軽にお問い合わせください。';
 $pagePath = '/contact/';
@@ -20,25 +20,3 @@ $pageCrumb = 'CONTACT';
 	</main>
 
 <?php include ( dirname(__FILE__) . '/../template/footer.php' ); ?>
-<?php wp_footer(); ?>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
