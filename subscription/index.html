@@ -58,9 +58,9 @@
       {
         "@type": "Offer",
         "name": "運用おまかせプラン",
-        "price": "39800",
+        "price": "70000",
         "priceCurrency": "JPY",
-        "description": "分析・改善まで担当するプラン。モニター料金（1〜3ヶ月目・税込・月額）。4〜6ヶ月目は55,000円、7ヶ月目以降は70,000円"
+        "description": "分析・改善まで担当するプラン（税込・月額）。競合分析、毎月の分析レポート、改善案の提出、デザイン改修などを行う"
       }
     ]
   }
@@ -561,10 +561,11 @@
     .plan-list { margin-top: 20px; font-size: 15px; }
     .plan-list li { position: relative; padding: 8px 0 8px 1.4em; border-bottom: 1px solid var(--line); }
     .plan-list li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; }
-    .plan-steps { margin-top: 20px; border-top: 1px solid var(--line); }
-    .plan-steps li { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .plan-steps b { font-size: 22px; font-weight: 900; }
-    .plan-steps small { font-size: 13px; font-weight: 500; }
+    .plan-list-head { margin-top: 24px; font-size: 14px; font-weight: 700; }
+    .plan-list--detail { margin-top: 8px; }
+    .plan-list--detail li { padding: 12px 0 12px 1.4em; }
+    .plan-list--detail b { display: block; font-weight: 700; }
+    .plan-list--detail span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
     .plan-note { margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
     .plan-note a { color: inherit; }
     .plan-terms { margin-top: 12px; }
@@ -1045,18 +1046,26 @@
             <p class="plan-tag">分析から改善まで任せる運用</p>
             <h3 class="plan-name">運用おまかせプラン</h3>
             <p class="plan-price">70,000<small>円／月</small></p>
-            <p class="plan-tax">税込（7ヶ月目〜）</p>
-            <p class="plan-desc">数字の分析から改善案、実際の改善までを、毎月私が進めます。<br>10社までのモニター料金で、期間ごとに料金が変わります。</p>
-            <ol class="plan-steps">
-              <li><span>1〜3ヶ月目</span><b>39,800<small>円／月</small></b></li>
-              <li><span>4〜6ヶ月目</span><b>55,000<small>円／月</small></b></li>
-              <li><span>7ヶ月目〜</span><b>70,000<small>円／月</small></b></li>
-            </ol>
-            <p class="plan-note">いずれも税込です。<a href="#services">作業内容の10項目</a>をすべて行います。</p>
+            <p class="plan-tax">税込</p>
+            <p class="plan-desc">数字の分析から改善案、実際の改善までを、毎月私が進めます。</p>
+            <p class="plan-list-head">行う作業（10項目）</p>
+            <ul class="plan-list plan-list--detail">
+              <li><b>ブログ・実績の更新</b><span>月2回〜最大月4回。ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</span></li>
+              <li><b>サイトのデザイン改修・改善</b><span>分析の結果をもとに、見やすく伝わるデザインに改修・改善します。</span></li>
+              <li><b>競合の分析</b><span>同業の競合サイトを調べ、立ち位置と改善点を整理します。</span></li>
+              <li><b>毎月の分析レポート</b><span>目的・課題に合わせて、毎月共有します。電話・フォームの計測設定は最初の月に行います。</span></li>
+              <li><b>分析の改善案の提出</b><span>数字をもとに、こちらから改善案を提出します。</span></li>
+              <li><b>定期的なすり合わせ</b><span>課題と次の施策を、一緒に確認します。</span></li>
+              <li><b>サイトのバックアップ</b><span>サイトのデータを、毎月バックアップします。</span></li>
+              <li><b>Googleビジネスプロフィール（MEO）の整備</b><span>写真・営業時間・投稿を整え、マップで見つけてもらいやすくします。</span></li>
+              <li><b>基本整備</b><span>表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</span></li>
+              <li><b>サイトのリニューアル/ページ新規作成</b><span>4ヶ月目以降、月額内で対応します（追加費用なし）。最低契約の3ヶ月間は対応していません。</span></li>
+            </ul>
+            <p class="plan-note"><a href="#services">各作業の詳しい内容はこちら</a></p>
             <dl class="plan-terms">
               <div class="term">
                 <dt>ご契約</dt>
-                <dd>最低3ヶ月。モニター期間中も、モニター期間が終わったあとも、3ヶ月ごとに解約できます。</dd>
+                <dd>最低3ヶ月。その後は、3ヶ月ごとに解約できます。</dd>
               </div>
               <div class="term">
                 <dt>ご依頼</dt>
@@ -1089,7 +1098,7 @@
           </details>
           <details>
             <summary>サイトがない場合も<wbr>利用可能ですか？</summary>
-            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、モニター期間を含めて1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
+            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、運用おまかせプランを1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
           </details>
           <details>
             <summary>個人事業主でも<wbr>申し込めますか？</summary>
