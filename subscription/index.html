@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- 基本情報 -->
   <title>Web運用パートナープラン｜モニター募集（10社まで）| 原龍我</title>
-  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。モニター募集中（10社まで）。">
+  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。モニター募集中（10社まで）。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://ryuga325.digick.jp/subscription/">
   <meta name="theme-color" content="#ffffff">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="原龍我">
   <meta property="og:title" content="Web運用パートナープラン｜モニター募集（10社まで）| 原龍我">
-  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。モニター募集中（10社まで）。">
+  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。モニター募集中（10社まで）。">
   <meta property="og:url" content="https://ryuga325.digick.jp/subscription/">
   <meta property="og:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
   <meta property="og:image:alt" content="原龍我">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Web運用パートナープラン｜モニター募集（10社まで）| 原龍我">
-  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。モニター募集中（10社まで）。">
+  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。モニター募集中（10社まで）。">
   <meta name="twitter:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
 
   <!-- 検索エンジン向けの構造化データ（サービスの内容・料金・提供者） -->
@@ -47,12 +47,22 @@
       "alternateName": "ハラリュウガ",
       "url": "https://ryuga325.digick.jp/"
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "39800",
-      "priceCurrency": "JPY",
-      "description": "モニター料金（1〜3ヶ月目・税込・月額）"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "運用サポートプラン",
+        "price": "30000",
+        "priceCurrency": "JPY",
+        "description": "ご指示いただいた内容に対応する運用プラン（税込・月額）"
+      },
+      {
+        "@type": "Offer",
+        "name": "運用おまかせプラン",
+        "price": "39800",
+        "priceCurrency": "JPY",
+        "description": "分析・改善まで担当するプラン。モニター料金（1〜3ヶ月目・税込・月額）。4〜6ヶ月目は55,000円、7ヶ月目以降は70,000円"
+      }
+    ]
   }
   </script>
 
@@ -518,39 +528,60 @@
       .cases { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ---------- 料金 ---------- */
-    .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: end; }
-    .price {
+    /* ---------- 料金・プラン ---------- */
+    .plan-pick { margin-bottom: 40px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); text-align: center; }
+    .plan-pick-q { font-weight: 700; }
+    .plan-pick-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .pick { min-height: 56px; padding: 8px 28px; border: 1px solid var(--cta); border-radius: 999px; background: var(--bg); font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+    @media (hover: hover) { .pick:hover { background: var(--cta); color: #fff; } }
+    .pick[aria-pressed="true"] { background: var(--cta); color: #fff; }
+    .plan-pick-result { min-height: 1.8em; margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+
+    .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: stretch; }
+    .plan {
       display: flex;
       flex-direction: column;
-      padding: 32px;
+      padding: 36px 32px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
+      transition: border-color .25s, opacity .25s, box-shadow .25s;
     }
-    /* 料金が上がっていくことが一目で分かるよう、カードの高さを段々にする */
-    .price:nth-child(1) { min-height: 200px; }
-    .price:nth-child(2) { min-height: 240px; }
-    .price:nth-child(3) { min-height: 280px; }
-    .price-term { font-size: 15px; font-weight: 700; }
-    .price-amount { margin-top: 16px; font-size: clamp(32px, 3.6vw, 44px); font-weight: 900; line-height: 1.2; }
-    .price-amount small { font-size: 15px; font-weight: 500; }
-    .price-tax { font-size: 13px; color: var(--ink-faint); }
-
-    .terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; margin-top: 48px; }
-    .term { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .plan--main { border-color: var(--line-strong); }
+    /* ボタンで選んだプランを強調し、もう片方は少し薄くする */
+    .plans[data-picked] .plan { opacity: .55; }
+    .plans[data-picked="support"] .plan[data-plan="support"],
+    .plans[data-picked="partner"] .plan[data-plan="partner"] { opacity: 1; border-color: var(--line-strong); box-shadow: 0 0 0 2px var(--line-strong); }
+    .plan-tag { font-size: 13px; font-weight: 700; color: var(--ink-faint); }
+    .plan-name { margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.5; }
+    .plan-price { margin-top: 16px; font-size: clamp(34px, 3.8vw, 46px); font-weight: 900; line-height: 1.2; }
+    .plan-price small { font-size: 15px; font-weight: 500; }
+    .plan-tax { font-size: 13px; color: var(--ink-faint); }
+    .plan-desc { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+    .plan-list { margin-top: 20px; font-size: 15px; }
+    .plan-list li { position: relative; padding: 8px 0 8px 1.4em; border-bottom: 1px solid var(--line); }
+    .plan-list li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; }
+    .plan-steps { margin-top: 20px; border-top: 1px solid var(--line); }
+    .plan-steps li { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .plan-steps b { font-size: 22px; font-weight: 900; }
+    .plan-steps small { font-size: 13px; font-weight: 500; }
+    .plan-note { margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
+    .plan-note a { color: inherit; }
+    .plan-terms { margin-top: 12px; }
+    .term { display: grid; grid-template-columns: 5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
     .term dt { font-weight: 700; }
     .term dd { color: var(--ink-soft); }
 
-    .prices-cta { margin-top: 64px; text-align: center; }
+    .plan-btn { margin-top: auto; align-self: stretch; }
+    .plan-note + .plan-btn, .plan-terms + .plan-btn { margin-top: 28px; }
+    .plans-foot { margin-top: 40px; text-align: center; font-size: 15px; color: var(--ink-soft); }
 
     @media (max-width: 900px) {
-      .prices { grid-template-columns: 1fr; }
-      .price:nth-child(n) { min-height: 0; }
-      .terms { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
     }
     @media (max-width: 767px) {
-      .prices-cta .btn { width: 100%; }
+      .plan { padding: 28px 20px; }
+      .pick { width: 100%; }
       .term { grid-template-columns: 1fr; gap: 4px; }
     }
 
@@ -788,7 +819,7 @@
         <dl class="fv-facts reveal">
           <div class="fv-fact">
             <dt>月額（税込）</dt>
-            <dd>39,800円〜</dd>
+            <dd>30,000円〜</dd>
           </div>
           <div class="fv-fact">
             <dt>ご契約</dt>
@@ -855,7 +886,7 @@
         <div class="section-head reveal">
           <p class="section-label" data-num="02"><span>サービス内容</span></p>
           <h2 class="section-title">どう解決するか。</h2>
-          <p class="section-lead">課題・目的に沿って方向性を決め、次の流れで進めます。</p>
+          <p class="section-lead">課題・目的に沿って方向性を決め、次の流れで進めます。（運用おまかせプランの内容です）</p>
         </div>
         <div class="flow reveal">
           <div class="flow-head">
@@ -978,46 +1009,69 @@
     <section class="section section--sub" id="price">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label" data-num="05"><span>料金</span></p>
-          <h2 class="section-title">料金</h2>
-          <p class="section-lead">10社までのモニター料金です。期間ごとに料金が変わります。</p>
-        </div>
-        <div class="prices">
-          <div class="price reveal">
-            <p class="price-term">1〜3ヶ月目</p>
-            <p class="price-amount">39,800<small>円／月</small></p>
-            <p class="price-tax">税込</p>
-          </div>
-          <div class="price reveal">
-            <p class="price-term">4〜6ヶ月目</p>
-            <p class="price-amount">55,000<small>円／月</small></p>
-            <p class="price-tax">税込</p>
-          </div>
-          <div class="price reveal">
-            <p class="price-term">7ヶ月目〜</p>
-            <p class="price-amount">70,000<small>円／月</small></p>
-            <p class="price-tax">税込</p>
-          </div>
+          <p class="section-label" data-num="05"><span>料金・プラン</span></p>
+          <h2 class="section-title">料金・プラン</h2>
+          <p class="section-lead">運用の進め方で、2つのプランから選べます。</p>
         </div>
 
-        <dl class="terms reveal">
-          <div class="term">
-            <dt>ご契約</dt>
-            <dd>最低3ヶ月。モニター期間中も、モニター期間が終わったあとも、3ヶ月ごとに解約できます。</dd>
+        <!-- どちらが合うか、ボタンで選ぶと、合うプランが強調される（JSがなくても2つとも見える） -->
+        <div class="plan-pick reveal" role="group" aria-label="プランの選び方">
+          <p class="plan-pick-q">どちらが合うか、選んでみてください。</p>
+          <div class="plan-pick-btns">
+            <button class="pick" type="button" data-pick="support" aria-pressed="false">必要な更新を、指示して<wbr>進めたい</button>
+            <button class="pick" type="button" data-pick="partner" aria-pressed="false">分析・改善まで<wbr>任せたい</button>
           </div>
-          <div class="term">
-            <dt>ご依頼</dt>
-            <dd>LINEまたはメールで依頼、最短当日に対応。</dd>
-          </div>
-          <div class="term">
-            <dt>受け入れ</dt>
-            <dd>10社まで</dd>
-          </div>
-        </dl>
-
-        <div class="prices-cta reveal">
-          <a class="btn" href="#contact">無料サイト診断を相談する</a>
+          <p class="plan-pick-result" id="js-pick-result" aria-live="polite"></p>
         </div>
+
+        <div class="plans" id="js-plans">
+          <article class="plan reveal" data-plan="support">
+            <p class="plan-tag">指示があれば動く運用</p>
+            <h3 class="plan-name">運用サポートプラン</h3>
+            <p class="plan-price">30,000<small>円／月</small></p>
+            <p class="plan-tax">税込</p>
+            <p class="plan-desc">ご指示いただいた内容に、そのつど対応します。「ここを直したい」「記事を載せたい」を、LINEやメールで依頼するプランです。</p>
+            <ul class="plan-list">
+              <li>ブログ・実績の更新（ご指示の内容）</li>
+              <li>サイトのデザイン修正・改善（ご指示の箇所）</li>
+              <li>サイトのバックアップ</li>
+              <li>基本整備（表示速度・スマホ対応・SSL）</li>
+            </ul>
+            <p class="plan-note">分析レポートや改善案の提出は含まれません。<br>それらは「運用おまかせプラン」で行います。</p>
+            <a class="btn plan-btn" href="#contact" data-plan-select="3万円（運用サポートプラン）">このプランで相談する</a>
+          </article>
+
+          <article class="plan plan--main reveal" data-plan="partner">
+            <p class="plan-tag">分析から改善まで任せる運用</p>
+            <h3 class="plan-name">運用おまかせプラン</h3>
+            <p class="plan-price">70,000<small>円／月</small></p>
+            <p class="plan-tax">税込（7ヶ月目〜）</p>
+            <p class="plan-desc">数字の分析から改善案、実際の改善までを、毎月私が進めます。<br>10社までのモニター料金で、期間ごとに料金が変わります。</p>
+            <ol class="plan-steps">
+              <li><span>1〜3ヶ月目</span><b>39,800<small>円／月</small></b></li>
+              <li><span>4〜6ヶ月目</span><b>55,000<small>円／月</small></b></li>
+              <li><span>7ヶ月目〜</span><b>70,000<small>円／月</small></b></li>
+            </ol>
+            <p class="plan-note">いずれも税込です。<a href="#services">作業内容の10項目</a>をすべて行います。</p>
+            <dl class="plan-terms">
+              <div class="term">
+                <dt>ご契約</dt>
+                <dd>最低3ヶ月。モニター期間中も、モニター期間が終わったあとも、3ヶ月ごとに解約できます。</dd>
+              </div>
+              <div class="term">
+                <dt>ご依頼</dt>
+                <dd>LINEまたはメールで依頼、最短当日に対応。</dd>
+              </div>
+              <div class="term">
+                <dt>受け入れ</dt>
+                <dd>10社まで</dd>
+              </div>
+            </dl>
+            <a class="btn plan-btn" href="#contact" data-plan-select="7万円（運用おまかせプラン）">このプランで相談する</a>
+          </article>
+        </div>
+
+        <p class="plans-foot reveal">どちらにするか迷う場合は、<a href="#contact">無料サイト診断</a>で、サイトを見たうえでおすすめします。</p>
       </div>
     </section>
 
@@ -1029,6 +1083,10 @@
           <h2 class="section-title">よくあるご質問</h2>
         </div>
         <div class="faq reveal">
+          <details>
+            <summary>2つのプランの<wbr>違いは<wbr>何ですか？</summary>
+            <p class="faq-answer">運用サポートプラン（月額3万円）は、ご指示いただいた更新・修正に対応するプランです。運用おまかせプランは、数字の分析・競合の分析・改善案の提出・毎月のレポートまでを、私が主体となって進めます。迷う場合は、無料サイト診断でご相談ください。</p>
+          </details>
           <details>
             <summary>サイトがない場合も<wbr>利用可能ですか？</summary>
             <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、モニター期間を含めて1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
@@ -1051,7 +1109,7 @@
           </details>
           <details>
             <summary>サイトのリニューアルや<wbr>ページの新規作成は<wbr>できますか？</summary>
-            <p class="faq-answer">最低契約の3ヶ月間は対応していません。4ヶ月目以降は、月額内で対応します。追加費用はかかりません。ただ、制作の期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</p>
+            <p class="faq-answer">運用おまかせプランでは、最低契約の3ヶ月間は対応していません。4ヶ月目以降は、月額内で対応します。追加費用はかかりません。ただ、制作の期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</p>
           </details>
           <details>
             <summary>他社が作ったサイトでも<wbr>大丈夫ですか？</summary>
@@ -1100,6 +1158,14 @@
               <label class="choice"><input type="radio" name="一番解決したいこと" value="信用">信用</label>
               <label class="choice"><input type="radio" name="一番解決したいこと" value="まだ分からない">まだ分からない</label>
               <label class="choice"><input type="radio" name="一番解決したいこと" value="その他">その他</label>
+            </div>
+          </fieldset>
+          <fieldset class="field field--wide">
+            <legend>ご希望のプラン</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="3万円（運用サポートプラン）">3万円（運用サポート）</label>
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="7万円（運用おまかせプラン）">7万円（運用おまかせ）</label>
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="まだ決めていない" checked>まだ決めていない</label>
             </div>
           </fieldset>
           <div class="field field--wide">
@@ -1296,10 +1362,35 @@
         // 横に並ぶカードは、少しずつずらして出す
         var siblings = el.parentElement.querySelectorAll(":scope > .reveal");
         var index = Array.prototype.indexOf.call(siblings, el);
-        // 料金カードは、1〜3ヶ月目 → 4〜6ヶ月目 → 7ヶ月目〜 の順に、1枚ずつはっきり出す
-        var step = el.classList.contains("price") ? 0.35 : 0.08;
+        var step = 0.08;
         if (siblings.length > 1 && index > 0) el.style.transitionDelay = Math.min(index, 4) * step + "s";
         io.observe(el);
+      });
+    })();
+
+    // ---- プランの選び方ボタン／「このプランで相談する」でフォームのプランを選ぶ ----
+    (function () {
+      var plans = document.getElementById("js-plans");
+      var result = document.getElementById("js-pick-result");
+      var picks = document.querySelectorAll("[data-pick]");
+      if (!plans || !picks.length) return;
+      var messages = {
+        support: "「運用サポートプラン（月額3万円）」が合いそうです。必要な更新や修正を、指示して進めたい方向けです。",
+        partner: "「運用おまかせプラン」が合いそうです。分析から改善案、実際の改善まで任せたい方向けです。"
+      };
+      picks.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-pick");
+          plans.setAttribute("data-picked", key);
+          picks.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          if (result) result.textContent = messages[key];
+        });
+      });
+      document.querySelectorAll("[data-plan-select]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var v = a.getAttribute("data-plan-select");
+          document.querySelectorAll('input[name="ご希望のプラン"]').forEach(function (r) { if (r.value === v) r.checked = true; });
+        });
       });
     })();
   </script>
