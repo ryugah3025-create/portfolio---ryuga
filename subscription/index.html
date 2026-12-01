@@ -6,8 +6,8 @@
   <!-- アクセス解析（GA4）。測定IDは /js/analytics.js で設定する -->
   <script src="/js/analytics.js" async></script>
   <!-- 基本情報 -->
-  <title>Web運用パートナープラン｜モニター募集（10社まで）| 原龍我</title>
-  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。モニター募集中（10社まで）。">
+  <title>Web運用パートナープラン | 原龍我</title>
+  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://ryuga325.digick.jp/subscription/">
   <meta name="theme-color" content="#ffffff">
@@ -21,16 +21,16 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="原龍我">
-  <meta property="og:title" content="Web運用パートナープラン｜モニター募集（10社まで）| 原龍我">
-  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。モニター募集中（10社まで）。">
+  <meta property="og:title" content="Web運用パートナープラン | 原龍我">
+  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。">
   <meta property="og:url" content="https://ryuga325.digick.jp/subscription/">
   <meta property="og:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="原龍我">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Web運用パートナープラン｜モニター募集（10社まで）| 原龍我">
-  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額39,800円〜で担当します。モニター募集中（10社まで）。">
+  <meta name="twitter:title" content="Web運用パートナープラン | 原龍我">
+  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。">
   <meta name="twitter:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
 
   <!-- 検索エンジン向けの構造化データ（サービスの内容・料金・提供者） -->
@@ -51,9 +51,9 @@
     },
     "offers": {
       "@type": "Offer",
-      "price": "39800",
+      "price": "70000",
       "priceCurrency": "JPY",
-      "description": "モニター料金（1〜3ヶ月目・税込・月額）"
+      "description": "月額料金（税込）"
     }
   }
   </script>
@@ -192,7 +192,7 @@
     }
 
     /* 見出しや太字の短い行は、<wbr> の位置（言葉の切れ目）で折り返し、言葉の途中で改行しないようにする */
-    .section-title, .cause-title, .issue-problem li, .case-name, .service-name, .service-desc, .faq summary, .cta-title, .cta-text, .flow-loop {
+    .section-title, .cause-title, .issue-problem li, .service-name, .service-desc, .faq summary, .cta-title, .cta-text, .flow-loop {
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
@@ -237,7 +237,7 @@
     /* ---------- ファーストビュー ---------- */
     /* Figmaのデザイン（PCは幅1600px）に合わせる。寸法はデザインのpx値に --u を掛けて指定し、
        画面が狭いほど同じ比率で縮める（768pxの手前で下げ止まる）。
-       PC：顔のイラストを中央に置き、その下の左側にバッジとタイトルを並べる */
+       PC：顔のイラストを中央に置き、その下の左側にタイトルを置く */
     .fv {
       --u: clamp(.6px, 100vw / 1600, 1px);
       padding: calc(var(--u) * 90) 0 calc(var(--u) * 54);
@@ -251,11 +251,6 @@
       width: calc(var(--u) * 548);
       margin: 0 auto;
     }
-    .fv-badge {
-      font-size: calc(var(--u) * 32);
-      font-weight: 500;
-      line-height: 1.2;
-    }
     .fv-title {
       margin-top: calc(var(--u) * 10);
       font-family: var(--serif);
@@ -267,7 +262,7 @@
 
     /* PCは、どんな画面の高さでも「原龍我」まで最初の画面に収める。
        画面が低いときは顔のイラストだけを縮める（文字の大きさは変えない）。
-       顔に使える高さ ＝ 画面の高さ − ヘッダー(92px) − 顔以外（上下の余白・バッジ・タイトル）の高さ */
+       顔に使える高さ ＝ 画面の高さ − ヘッダー(92px) − 顔以外（上下の余白・タイトル）の高さ */
     @media (min-width: 768px) {
       .fv-face {
         width: auto;
@@ -279,13 +274,12 @@
     .fv-title-lead { font-size: calc(var(--u) * 64); }
     .fv-title-name { font-size: calc(var(--u) * 80); }
 
-    /* SP（デザインは幅375px）：顔・バッジ・タイトルを、全て中央にそろえて縦に並べる */
+    /* SP（デザインは幅375px）：顔・タイトルを、中央にそろえて縦に並べる */
     @media (max-width: 767px) {
       .fv { padding: 28px 0 48px; }
       .fv-inner { padding: 0 16px; text-align: center; }
       .fv-face { width: min(265px, 70vw); }
-      .fv-badge { margin-top: 22px; font-size: 16px; }
-      .fv-title { margin-top: 12px; }
+      .fv-title { margin-top: 22px; }
       .fv-title-lead { font-size: min(30px, 8vw); }
       .fv-title-name { font-size: min(40px, 10.6vw); }
     }
@@ -480,62 +474,66 @@
       .about-link { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
     }
 
-    /* ---------- 実績 ---------- */
-    .record {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-bottom: 48px;
-    }
-    .record-label { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-soft); }
-    .record-note { width: 100%; margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
+    /* ---------- 運用実績（グラフ） ---------- */
+    /* 業種ごとのグラフを同じ場所に重ね、表示中の1つだけを見せる（切り替わっても高さが変わらない） */
+    .results { display: grid; }
+    .result { grid-area: 1 / 1; min-width: 0; }
+    .js .result { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+    .js .result.is-active { opacity: 1; visibility: visible; }
+    .chart { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .chart-industry { font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .chart-metric { margin-top: 24px; font-size: 18px; font-weight: 700; line-height: 1.5; }
+    .chart-total { margin-top: 4px; font-size: clamp(72px, 9vw, 104px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+    .chart-total small { font-size: .5em; }
+    .chart-body { min-width: 0; padding: 64px 0 44px; }
+    .chart-plot { position: relative; height: 280px; border-bottom: 1px solid var(--ink); }
+    .result-note { margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
 
-    .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-    .case {
-      display: flex;
-      flex-direction: column;
-      padding: 0;
-      border: 0;
-      background: none;
-      text-align: left;
-      cursor: pointer;
-    }
-    .case-img {
-      display: block;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--tint);
-    }
-    .case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-    @media (hover: hover) { .case:hover .case-img img { transform: scale(1.05); } }
-    .case-img--empty { display: grid; place-items: center; font-size: 13px; color: var(--ink-faint); }
-    .case-industry { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--ink-faint); }
-    .case-name { margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.5; }
-    .case[disabled] { cursor: default; }
+    @media (prefers-reduced-motion: reduce) { .js .result { transition: none; } }
 
-    @media (max-width: 900px) {
-      .cases { grid-template-columns: 1fr 1fr; }
+    /* 2本の棒で比べるグラフ（運用前と現在） */
+    .chart-bars { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+    .bar { position: relative; }
+    .bar-fill, .bar-value { position: absolute; left: 50%; transform: translateX(-50%); }
+    .bar-fill { bottom: 0; width: min(140px, 60%); height: calc(var(--v) / var(--max) * 100%); border-radius: var(--radius) var(--radius) 0 0; background: #c9c5be; }
+    .bar-value { bottom: calc(var(--v) / var(--max) * 100%); padding-bottom: 8px; font-size: 18px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+    .bar-name { position: absolute; top: 100%; left: 0; right: 0; padding-top: 12px; text-align: center; font-size: 15px; font-weight: 700; }
+    .bar--now .bar-fill { background: var(--cta); }
+    .bar--now .bar-value { font-size: 32px; }
+    /* 画面に入ったら（切り替わったら）、棒が下から伸びる */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .bar-fill { height: 0; }
+      .js .bar-value { opacity: 0; }
+      .js .is-grown .bar-fill { height: calc(var(--v) / var(--max) * 100%); transition: height 1s cubic-bezier(.22, 1, .36, 1) var(--d, .2s); }
+      .js .is-grown .bar-value { opacity: 1; transition: opacity .4s ease calc(var(--d, .2s) + .6s); }
+      .bar--now { --d: .5s; }
+    }
+
+    /* 業種の切り替え（グラフが2つ以上のときだけ、JSで作る） */
+    .result-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
+    .result-nav button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; cursor: pointer; }
+    .result-nav button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+
+    @media (max-width: 767px) {
+      .chart { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
+      .chart-metric { margin-top: 16px; font-size: 16px; }
+      .chart-total { font-size: 76px; }
+      .chart-plot { height: 200px; }
     }
 
     /* ---------- 料金 ---------- */
-    .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: end; }
     .price {
       display: flex;
       flex-direction: column;
-      padding: 32px;
+      align-items: center;
+      padding: 48px 32px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
+      text-align: center;
     }
-    /* 料金が上がっていくことが一目で分かるよう、カードの高さを段々にする */
-    .price:nth-child(1) { min-height: 200px; }
-    .price:nth-child(2) { min-height: 240px; }
-    .price:nth-child(3) { min-height: 280px; }
     .price-term { font-size: 15px; font-weight: 700; }
-    .price-amount { margin-top: 16px; font-size: clamp(32px, 3.6vw, 44px); font-weight: 900; line-height: 1.2; }
+    .price-amount { margin-top: 16px; font-size: clamp(40px, 5vw, 64px); font-weight: 900; line-height: 1.2; }
     .price-amount small { font-size: 15px; font-weight: 500; }
     .price-tax { font-size: 13px; color: var(--ink-faint); }
 
@@ -547,8 +545,6 @@
     .prices-cta { margin-top: 64px; text-align: center; }
 
     @media (max-width: 900px) {
-      .prices { grid-template-columns: 1fr; }
-      .price:nth-child(n) { min-height: 0; }
       .terms { grid-template-columns: 1fr; }
     }
     @media (max-width: 767px) {
@@ -733,8 +729,6 @@
     .modal-bullets li { position: relative; padding-left: 1.2em; font-size: 15px; color: var(--ink-soft); }
     .modal-bullets li + li { margin-top: 8px; }
     .modal-bullets li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 6px; background: var(--ink); border-radius: 50%; }
-    .modal-img { margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-    .modal-link { display: inline-block; margin-top: 24px; font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
 
     @media (max-width: 767px) {
       .modal-inner { padding: 56px 20px 28px; }
@@ -744,7 +738,6 @@
     /* 外部リンクの矢印。矢印の文字はスマホで絵文字になり見た目が変わるので、線画のアイコンにする */
     .icon-ext { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; vertical-align: -1px; }
     .btn .icon-ext { width: 18px; height: 18px; }
-    .modal-link .icon-ext { margin-left: 4px; }
   </style>
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -778,7 +771,6 @@
     <section class="fv">
       <div class="fv-inner">
         <img class="fv-face reveal" src="/subscription/img/mv-face-0.png" alt="" width="760" height="1048">
-        <p class="fv-badge reveal">モニター募集　10社まで</p>
         <h1 class="fv-title reveal"><span class="fv-title-lead">Webで課題解決なら</span><span class="fv-title-name">原龍我</span></h1>
       </div>
     </section>
@@ -790,11 +782,11 @@
         <dl class="fv-facts reveal">
           <div class="fv-fact">
             <dt>月額（税込）</dt>
-            <dd>39,800円〜</dd>
+            <dd>70,000円</dd>
           </div>
           <div class="fv-fact">
             <dt>ご契約</dt>
-            <dd>最低3ヶ月</dd>
+            <dd>最低契約期間なし</dd>
           </div>
           <div class="fv-fact">
             <dt>ご依頼</dt>
@@ -898,8 +890,8 @@
           <p class="services-lead">次の10項目を行います。気になる項目を押すと、中身をご覧いただけます。</p>
         </div>
         <div class="services reveal">
-          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">4ヶ月目以降、<wbr>月額内で対応</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">月2回〜最大月4回</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">月額内で対応</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">月4回</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">見やすく、<wbr>伝わるデザインに</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-1"><span class="service-name">競合の分析</span><span class="service-desc">立ち位置と<wbr>改善点を整理</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-4"><span class="service-name">毎月の<wbr>分析レポート</span><span class="service-desc">数字で分かる報告</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
@@ -936,42 +928,50 @@
       </div>
     </section>
 
-    <!-- ===== 実績 ===== -->
+    <!-- ===== 運用実績 ===== -->
     <section class="section" id="works">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-label" data-num="04"><span>実績</span></p>
-          <h2 class="section-title">実績</h2>
+          <h2 class="section-title">運用実績</h2>
         </div>
-        <div class="record reveal">
-          <p class="record-label">これまでのホームページ制作・運用の実績を掲載します。</p>
-          <p class="record-note">※ 掲載の許可をいただいている実績のみ掲載しています。ほかの実績もご覧になりたい場合は、お気軽にご連絡ください。</p>
-        </div>
-        <div class="cases">
-          <button class="case reveal" type="button" data-modal="m-case-medical">
-            <span class="case-img"><img src="/subscription/img/works/nakagawa.jpg" alt="" loading="lazy"></span>
-            <span class="case-industry">医療・介護</span>
-            <span class="case-name">訪問看護<wbr>ステーション 中川</span>
-            
-          </button>
-          <button class="case reveal" type="button" data-modal="m-case-food">
-            <span class="case-img"><img src="/subscription/img/works/musashiya.jpg" alt="" loading="lazy"></span>
-            <span class="case-industry">飲食</span>
-            <span class="case-name">武蔵家 松戸店</span>
-            
-          </button>
-          <button class="case reveal" type="button" data-modal="m-case-beauty">
-            <span class="case-img"><img src="/subscription/img/works/nail-1f.jpg" alt="" loading="lazy"></span>
-            <span class="case-industry">美容</span>
-            <span class="case-name">1/f private salon</span>
-            
-          </button>
-          <!-- 【仮】建設業の事例は、内容が決まりしだい差し替える -->
-          <button class="case reveal" type="button" disabled>
-            <span class="case-img case-img--empty">事例を準備中です</span>
-            <span class="case-industry">建設</span>
-            <span class="case-name">準備中</span>
-          </button>
+        <!-- 【仮の数値】1.8倍・2.5倍は、公開前に実測の数値へ差し替える（1業種につき、aria-label・.chart-total・--v・.bar-value の4か所）。
+             --max は縦軸の上限。業種を増やすときは、.result を丸ごとコピーして下に足す -->
+        <div class="reveal" id="js-results">
+          <div class="results">
+            <div class="result is-active" data-industry="医療関係">
+              <figure class="chart" role="img" aria-label="医療関係、検索からの訪問数。運用前1.0倍、現在1.8倍。">
+                <div>
+                  <p class="chart-industry">医療関係</p>
+                  <p class="chart-metric">検索からの訪問数</p>
+                  <p class="chart-total">1.8<small>倍</small></p>
+                </div>
+                <div class="chart-body">
+                  <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
+                    <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
+                    <div class="bar bar--now" style="--v:1.8"><span class="bar-fill"></span><span class="bar-value">1.8倍</span><span class="bar-name">現在</span></div>
+                  </div></div>
+                </div>
+              </figure>
+              <p class="result-note">※3ヶ月時点での計測結果になります</p>
+            </div>
+            <div class="result" data-industry="広告関係">
+              <figure class="chart" role="img" aria-label="広告関係、検索からの訪問数。運用前1.0倍、現在2.5倍。">
+                <div>
+                  <p class="chart-industry">広告関係</p>
+                  <p class="chart-metric">検索からの訪問数</p>
+                  <p class="chart-total">2.5<small>倍</small></p>
+                </div>
+                <div class="chart-body">
+                  <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
+                    <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
+                    <div class="bar bar--now" style="--v:2.5"><span class="bar-fill"></span><span class="bar-value">2.5倍</span><span class="bar-name">現在</span></div>
+                  </div></div>
+                </div>
+              </figure>
+              <p class="result-note">※3ヶ月時点での計測結果になります</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -982,22 +982,12 @@
         <div class="section-head reveal">
           <p class="section-label" data-num="05"><span>料金</span></p>
           <h2 class="section-title">料金</h2>
-          <p class="section-lead">10社までのモニター料金です。期間ごとに料金が変わります。</p>
+          <p class="section-lead">ご契約の期間によって料金は変わりません。</p>
         </div>
         <div class="prices">
           <div class="price reveal">
-            <p class="price-term">1〜3ヶ月目</p>
-            <p class="price-amount">39,800<small>円／月</small></p>
-            <p class="price-tax">税込</p>
-          </div>
-          <div class="price reveal">
-            <p class="price-term">4〜6ヶ月目</p>
-            <p class="price-amount">55,000<small>円／月</small></p>
-            <p class="price-tax">税込</p>
-          </div>
-          <div class="price reveal">
-            <p class="price-term">7ヶ月目〜</p>
-            <p class="price-amount">70,000<small>円／月</small></p>
+            <p class="price-term">月額</p>
+            <p class="price-amount">70,000<small>円</small></p>
             <p class="price-tax">税込</p>
           </div>
         </div>
@@ -1005,7 +995,7 @@
         <dl class="terms reveal">
           <div class="term">
             <dt>ご契約</dt>
-            <dd>最低3ヶ月。モニター期間中も、モニター期間が終わったあとも、3ヶ月ごとに解約できます。</dd>
+            <dd>最低契約期間はありません。ただし、制作期間中の解約はできませんのでご了承ください。</dd>
           </div>
           <div class="term">
             <dt>ご依頼</dt>
@@ -1033,7 +1023,7 @@
         <div class="faq reveal">
           <details>
             <summary>サイトがない場合も<wbr>利用可能ですか？</summary>
-            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、モニター期間を含めて1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
+            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
           </details>
           <details>
             <summary>個人事業主でも<wbr>申し込めますか？</summary>
@@ -1041,7 +1031,7 @@
           </details>
           <details>
             <summary>解約タイミングは<wbr>自由ですか？</summary>
-            <p class="faq-answer">最低3ヶ月のご契約です。その後は、3ヶ月ごとの区切りで解約できます。</p>
+            <p class="faq-answer">はい、最低契約期間はありません。ただし、サイトのリニューアルやページの新規作成の制作期間中は、解約できませんのでご了承ください。</p>
           </details>
           <details>
             <summary>どのくらいで<wbr>効果が出ますか？</summary>
@@ -1053,7 +1043,7 @@
           </details>
           <details>
             <summary>サイトのリニューアルや<wbr>ページの新規作成は<wbr>できますか？</summary>
-            <p class="faq-answer">最低契約の3ヶ月間は対応していません。4ヶ月目以降は、月額内で対応します。追加費用はかかりません。ただ、制作の期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</p>
+            <p class="faq-answer">はい、月額内で対応します。追加費用はかかりません。ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。また、制作期間中の解約はできませんのでご了承ください。</p>
           </details>
           <details>
             <summary>他社が作ったサイトでも<wbr>大丈夫ですか？</summary>
@@ -1149,10 +1139,8 @@
   <template id="m-svc-3">
     <p class="modal-label">作業 02</p>
     <h3 class="modal-title">ブログ・実績の更新</h3>
-    <p class="modal-lead">期間ごとに、更新できる回数が増えていきます。</p>
     <dl class="modal-list">
-      <div><dt>1〜3ヶ月目</dt><dd>月2回</dd></div>
-      <div><dt>4ヶ月目〜</dt><dd>月4回</dd></div>
+      <div><dt>更新回数</dt><dd>月4回</dd></div>
     </dl>
     <p class="modal-lead">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
   </template>
@@ -1191,41 +1179,12 @@
     <p class="modal-label">作業 01</p>
     <h3 class="modal-title">サイトのリニューアル/ページ新規作成</h3>
     <ul class="modal-bullets">
-      <li>最低契約の3ヶ月間は対応していません。</li>
-      <li>4ヶ月目以降は、月額内で対応します。追加費用はかかりません。</li>
-      <li>ただ、制作の期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</li>
+      <li>月額内で対応します。追加費用はかかりません。</li>
+      <li>ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</li>
+      <li>制作期間中の解約はできませんのでご了承ください。</li>
     </ul>
   </template>
 
-
-  <!-- 実績 -->
-  <template id="m-case-medical">
-    <p class="modal-label">医療・介護</p>
-    <h3 class="modal-title">訪問看護ステーション 中川</h3>
-    <figure class="modal-img"><img src="/subscription/img/works/nakagawa.jpg" alt="訪問看護ステーション 中川のサイト"></figure>
-    <dl class="modal-list">
-      <div><dt>対応範囲</dt><dd>企画・構成・デザイン・制作、公開後の分析・更新</dd></div>
-    </dl>
-    <a class="modal-link" href="https://houmon-nakagawa.site/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external" /></svg></a>
-  </template>
-  <template id="m-case-beauty">
-    <p class="modal-label">美容</p>
-    <h3 class="modal-title">1/f private salon</h3>
-    <figure class="modal-img"><img src="/subscription/img/works/nail-1f.jpg" alt="1/f private salonのサイト"></figure>
-    <dl class="modal-list">
-      <div><dt>対応範囲</dt><dd>企画・構成・デザイン・制作、公開後の分析・ご依頼に応じた対応</dd></div>
-    </dl>
-    <a class="modal-link" href="https://fbunno1.mods.jp/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external" /></svg></a>
-  </template>
-  <template id="m-case-food">
-    <p class="modal-label">飲食</p>
-    <h3 class="modal-title">武蔵家 松戸店</h3>
-    <figure class="modal-img"><img src="/subscription/img/works/musashiya.jpg" alt="武蔵家 松戸店のサイト"></figure>
-    <dl class="modal-list">
-      <div><dt>対応範囲</dt><dd>企画・構成・デザイン・制作、公開後の分析・更新</dd></div>
-    </dl>
-    <a class="modal-link" href="http://matsudo-musashiya.site/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external" /></svg></a>
-  </template>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
@@ -1281,6 +1240,60 @@
         if (opener) opener.focus();
       });
 
+      // ---- 運用実績：棒を伸ばし、業種が2つ以上あれば一定時間で切り替える ----
+      (function () {
+        var box = document.getElementById("js-results");
+        if (!box) return;
+        var INTERVAL = 6000; // 1つの業種を見せる時間（ミリ秒）
+        var slides = Array.prototype.slice.call(box.querySelectorAll(".result"));
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var current = 0, visible = false, held = false, timer = null;
+        var tabs = [];
+
+        // 業種を切り替える。棒は見えているときだけ伸ばす
+        function show(index) {
+          current = index;
+          slides.forEach(function (el, i) {
+            el.classList.toggle("is-active", i === index);
+            el.classList.toggle("is-grown", i === index && visible);
+            if (tabs[i]) tabs[i].setAttribute("aria-pressed", String(i === index));
+          });
+          schedule();
+        }
+        // 画面の外・マウスを乗せている間・動きを減らす設定のときは、切り替えない
+        function schedule() {
+          clearTimeout(timer);
+          if (slides.length < 2 || !visible || held || reduced) return;
+          timer = setTimeout(function () { show((current + 1) % slides.length); }, INTERVAL);
+        }
+
+        if (slides.length > 1) {
+          var nav = document.createElement("div");
+          nav.className = "result-nav";
+          slides.forEach(function (el, i) {
+            var tab = document.createElement("button");
+            tab.type = "button";
+            tab.textContent = el.getAttribute("data-industry");
+            tab.addEventListener("click", function () { show(i); });
+            nav.appendChild(tab);
+            tabs.push(tab);
+          });
+          box.appendChild(nav);
+          var area = box.querySelector(".results");
+          area.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; schedule(); } });
+          area.addEventListener("pointerleave", function () { held = false; schedule(); });
+        }
+        show(0);
+
+        if (!("IntersectionObserver" in window)) { visible = true; show(0); return; }
+        // グラフが見えたら棒を伸ばす（一度伸びたら、画面の外に出ても戻さない）
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          if (visible) slides[current].classList.add("is-grown");
+          schedule();
+        }, { threshold: 0.35 }).observe(box);
+      })();
+
       // ---- 画面に入ったら、下からふわっと表示する ----
       var items = document.querySelectorAll(".reveal");
       if (!("IntersectionObserver" in window)) {
@@ -1298,8 +1311,7 @@
         // 横に並ぶカードは、少しずつずらして出す
         var siblings = el.parentElement.querySelectorAll(":scope > .reveal");
         var index = Array.prototype.indexOf.call(siblings, el);
-        // 料金カードは、1〜3ヶ月目 → 4〜6ヶ月目 → 7ヶ月目〜 の順に、1枚ずつはっきり出す
-        var step = el.classList.contains("price") ? 0.35 : 0.08;
+        var step = 0.08;
         if (siblings.length > 1 && index > 0) el.style.transitionDelay = Math.min(index, 4) * step + "s";
         io.observe(el);
       });
