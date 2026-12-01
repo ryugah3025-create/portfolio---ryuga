@@ -24,7 +24,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <?php endif; ?>
 <script src="/js/ending-footer.js?v=<?php echo @filemtime(dirname(__FILE__) . '/../js/ending-footer.js'); ?>"></script>
-</body>
 <script src="/js/header-menu.js?v=<?php echo @filemtime(dirname(__FILE__) . '/../js/header-menu.js'); ?>"></script>
 <script src="/js/new.js?v=<?php echo @filemtime(dirname(__FILE__) . '/../js/new.js'); ?>"></script>
+<?php if (!empty($useWpHead) && function_exists('wp_footer')) { wp_footer(); } ?>
+</body>
 </html>
