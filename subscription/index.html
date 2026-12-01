@@ -6,8 +6,8 @@
   <!-- アクセス解析（GA4）。測定IDは /js/analytics.js で設定する -->
   <script src="/js/analytics.js" async></script>
   <!-- 基本情報 -->
-  <title>Web運用パートナープラン | 原龍我</title>
-  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。">
+  <title>Web運用プラン｜月額3万円〜 | 原龍我</title>
+  <meta name="description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。競合分析・デザイン改善・ブログや実績の更新・毎月の分析レポートまでお任せください。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://ryuga325.digick.jp/subscription/">
   <meta name="theme-color" content="#ffffff">
@@ -21,16 +21,16 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="原龍我">
-  <meta property="og:title" content="Web運用パートナープラン | 原龍我">
-  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。">
+  <meta property="og:title" content="Web運用プラン｜月額3万円〜 | 原龍我">
+  <meta property="og:description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。">
   <meta property="og:url" content="https://ryuga325.digick.jp/subscription/">
   <meta property="og:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="原龍我">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Web運用パートナープラン | 原龍我">
-  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額70,000円で担当します。">
+  <meta name="twitter:title" content="Web運用プラン｜月額3万円〜 | 原龍我">
+  <meta name="twitter:description" content="集客・採用・信用につながるWebサイトの運用を、月額3万円〜で担当します。">
   <meta name="twitter:image" content="https://ryuga325.digick.jp/subscription/img/ogp.jpg">
 
   <!-- 検索エンジン向けの構造化データ（サービスの内容・料金・提供者） -->
@@ -38,7 +38,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "Web運用パートナープラン",
+    "name": "Web運用プラン",
     "serviceType": "Webサイト運用・改善",
     "description": "集客・採用・信用につながるWebサイトの運用を、月額で担当します。競合分析、デザイン改修、ブログ・実績の更新、毎月の分析レポート、改善案の提出などを行います。",
     "url": "https://ryuga325.digick.jp/subscription/",
@@ -49,12 +49,22 @@
       "alternateName": "ハラリュウガ",
       "url": "https://ryuga325.digick.jp/"
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "70000",
-      "priceCurrency": "JPY",
-      "description": "月額料金（税込）"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "運用サポートプラン",
+        "price": "30000",
+        "priceCurrency": "JPY",
+        "description": "ご指示いただいた更新・修正に月4回まで対応し、基本整備と、アクセス・流入元・離脱の簡易レポートを行う運用プラン（税込・月額）"
+      },
+      {
+        "@type": "Offer",
+        "name": "運用パートナープラン",
+        "price": "70000",
+        "priceCurrency": "JPY",
+        "description": "分析・改善まで担当するプラン（税込・月額）。更新月8回、デザイン修正・改善月16時間、競合分析、毎月の分析レポート、改善案の提出、MEOなどを行う"
+      }
+    ]
   }
   </script>
 
@@ -482,6 +492,7 @@
     .js .result.is-active { opacity: 1; visibility: visible; }
     .chart { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius); }
     .chart-industry { font-size: 15px; font-weight: 700; line-height: 1.5; }
+    .chart-plan { margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
     .chart-metric { margin-top: 24px; font-size: 18px; font-weight: 700; line-height: 1.5; }
     .chart-total { margin-top: 4px; font-size: clamp(72px, 9vw, 104px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
     .chart-total small { font-size: .5em; }
@@ -521,34 +532,61 @@
       .chart-plot { height: 200px; }
     }
 
-    /* ---------- 料金 ---------- */
-    .price {
+    /* ---------- 料金・プラン ---------- */
+    .plan-pick { margin-bottom: 40px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); text-align: center; }
+    .plan-pick-q { font-weight: 700; }
+    .plan-pick-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .pick { min-height: 56px; padding: 8px 28px; border: 1px solid var(--cta); border-radius: 999px; background: var(--bg); font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+    @media (hover: hover) { .pick:hover { background: var(--cta); color: #fff; } }
+    .pick[aria-pressed="true"] { background: var(--cta); color: #fff; }
+    .plan-pick-result { min-height: 1.8em; margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+
+    .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: stretch; }
+    .plan {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 48px 32px;
+      padding: 36px 32px;
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      text-align: center;
+      transition: border-color .25s, opacity .25s, box-shadow .25s;
     }
-    .price-term { font-size: 15px; font-weight: 700; }
-    .price-amount { margin-top: 16px; font-size: clamp(40px, 5vw, 64px); font-weight: 900; line-height: 1.2; }
-    .price-amount small { font-size: 15px; font-weight: 500; }
-    .price-tax { font-size: 13px; color: var(--ink-faint); }
-
-    .terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 48px; margin-top: 48px; }
-    .term { display: grid; grid-template-columns: 7em 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .plan--main { border-color: var(--line-strong); }
+    /* ボタンで選んだプランを強調し、もう片方は少し薄くする */
+    .plans[data-picked] .plan { opacity: .55; }
+    .plans[data-picked="support"] .plan[data-plan="support"],
+    .plans[data-picked="partner"] .plan[data-plan="partner"] { opacity: 1; border-color: var(--line-strong); box-shadow: 0 0 0 2px var(--line-strong); }
+    .plan-tag { font-size: 13px; font-weight: 700; color: var(--ink-faint); }
+    .plan-name { margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.5; }
+    .plan-price { margin-top: 16px; font-size: clamp(34px, 3.8vw, 46px); font-weight: 900; line-height: 1.2; }
+    .plan-price small { font-size: 15px; font-weight: 500; }
+    .plan-tax { font-size: 13px; color: var(--ink-faint); }
+    .plan-desc { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+    .plan-list { margin-top: 20px; font-size: 15px; }
+    .plan-list li { position: relative; padding: 8px 0 8px 1.4em; border-bottom: 1px solid var(--line); }
+    .plan-list li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; }
+    .plan-list-head { margin-top: 24px; font-size: 14px; font-weight: 700; }
+    .plan-list--detail { margin-top: 8px; }
+    .plan-list--detail li { padding: 12px 0 12px 1.4em; }
+    .plan-list--detail b { display: block; font-weight: 700; }
+    .plan-list--detail span { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+    .plan-note { margin-top: 16px; font-size: 13px; color: var(--ink-faint); }
+    .plan-note a { color: inherit; }
+    .plan-terms { margin-top: 12px; }
+    .term { display: grid; grid-template-columns: 5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
     .term dt { font-weight: 700; }
     .term dd { color: var(--ink-soft); }
 
-    .prices-cta { margin-top: 64px; text-align: center; }
+    .plan-btn { margin-top: auto; align-self: stretch; }
+    .plan-note + .plan-btn, .plan-terms + .plan-btn { margin-top: 28px; }
+    .plans-foot { margin-top: 40px; text-align: center; font-size: 15px; color: var(--ink-soft); }
 
     @media (max-width: 900px) {
-      .terms { grid-template-columns: 1fr; }
+      .plans { grid-template-columns: 1fr; }
     }
     @media (max-width: 767px) {
-      .prices-cta .btn { width: 100%; }
+      .plan { padding: 28px 20px; }
+      .pick { width: 100%; }
       .term { grid-template-columns: 1fr; gap: 4px; }
     }
 
@@ -782,11 +820,11 @@
         <dl class="fv-facts reveal">
           <div class="fv-fact">
             <dt>月額（税込）</dt>
-            <dd>70,000円</dd>
+            <dd>30,000円〜</dd>
           </div>
           <div class="fv-fact">
             <dt>ご契約</dt>
-            <dd>最低契約期間なし</dd>
+            <dd>プランごとに異なります</dd>
           </div>
           <div class="fv-fact">
             <dt>ご依頼</dt>
@@ -849,7 +887,7 @@
         <div class="section-head reveal">
           <p class="section-label" data-num="02"><span>サービス内容</span></p>
           <h2 class="section-title">どう解決するか。</h2>
-          <p class="section-lead">課題・目的に沿って方向性を決め、次の流れで進めます。</p>
+          <p class="section-lead">課題・目的に沿って方向性を決め、次の流れで進めます。（運用パートナープランの内容です）</p>
         </div>
         <div class="flow reveal">
           <div class="flow-head">
@@ -890,9 +928,9 @@
           <p class="services-lead">次の10項目を行います。気になる項目を押すと、中身をご覧いただけます。</p>
         </div>
         <div class="services reveal">
-          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">月額内で対応</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">月4回</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">見やすく、<wbr>伝わるデザインに</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">最初から、<wbr>月額内で対応</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">月8回</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">月16時間まで、<wbr>伝わるデザインに</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-1"><span class="service-name">競合の分析</span><span class="service-desc">立ち位置と<wbr>改善点を整理</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-4"><span class="service-name">毎月の<wbr>分析レポート</span><span class="service-desc">数字で分かる報告</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-5"><span class="service-name">分析の<wbr>改善案の<wbr>提出</span><span class="service-desc">分析をもとに<wbr>改善案を提出</span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
@@ -935,30 +973,32 @@
           <p class="section-label" data-num="04"><span>実績</span></p>
           <h2 class="section-title">運用実績</h2>
         </div>
-        <!-- 【仮の数値】1.8倍・2.5倍は、公開前に実測の数値へ差し替える（1業種につき、aria-label・.chart-total・--v・.bar-value の4か所）。
+        <!-- 数値を変えるときは、1業種につき aria-label・.chart-total・--v・.bar-value の4か所を直す。
              --max は縦軸の上限。業種を増やすときは、.result を丸ごとコピーして下に足す -->
         <div class="reveal" id="js-results">
           <div class="results">
             <div class="result is-active" data-industry="医療関係">
-              <figure class="chart" role="img" aria-label="医療関係、検索からの訪問数。運用前1.0倍、現在1.8倍。">
+              <figure class="chart" role="img" aria-label="医療関係（運用サポートを契約中）、検索からの訪問数。運用前1.0倍、現在1.4倍。">
                 <div>
                   <p class="chart-industry">医療関係</p>
+                  <p class="chart-plan">運用サポートを契約中</p>
                   <p class="chart-metric">検索からの訪問数</p>
-                  <p class="chart-total">1.8<small>倍</small></p>
+                  <p class="chart-total">1.4<small>倍</small></p>
                 </div>
                 <div class="chart-body">
                   <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
                     <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
-                    <div class="bar bar--now" style="--v:1.8"><span class="bar-fill"></span><span class="bar-value">1.8倍</span><span class="bar-name">現在</span></div>
+                    <div class="bar bar--now" style="--v:1.4"><span class="bar-fill"></span><span class="bar-value">1.4倍</span><span class="bar-name">現在</span></div>
                   </div></div>
                 </div>
               </figure>
               <p class="result-note">※3ヶ月時点での計測結果になります</p>
             </div>
             <div class="result" data-industry="広告関係">
-              <figure class="chart" role="img" aria-label="広告関係、検索からの訪問数。運用前1.0倍、現在2.5倍。">
+              <figure class="chart" role="img" aria-label="広告関係（運用パートナーを契約中）、検索からの訪問数。運用前1.0倍、現在2.5倍。">
                 <div>
                   <p class="chart-industry">広告関係</p>
+                  <p class="chart-plan">運用パートナーを契約中</p>
                   <p class="chart-metric">検索からの訪問数</p>
                   <p class="chart-total">2.5<small>倍</small></p>
                 </div>
@@ -980,36 +1020,93 @@
     <section class="section section--sub" id="price">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label" data-num="05"><span>料金</span></p>
-          <h2 class="section-title">料金</h2>
-          <p class="section-lead">ご契約の期間によって料金は変わりません。</p>
-        </div>
-        <div class="prices">
-          <div class="price reveal">
-            <p class="price-term">月額</p>
-            <p class="price-amount">70,000<small>円</small></p>
-            <p class="price-tax">税込</p>
-          </div>
+          <p class="section-label" data-num="05"><span>料金・プラン</span></p>
+          <h2 class="section-title">料金・プラン</h2>
+          <p class="section-lead">運用の進め方で、2つのプランから選べます。</p>
         </div>
 
-        <dl class="terms reveal">
-          <div class="term">
-            <dt>ご契約</dt>
-            <dd>最低契約期間はありません。ただし、制作期間中の解約はできませんのでご了承ください。</dd>
+        <!-- どちらが合うか、ボタンで選ぶと、合うプランが強調される（JSがなくても2つとも見える） -->
+        <div class="plan-pick reveal" role="group" aria-label="プランの選び方">
+          <p class="plan-pick-q">どちらが合うか、選んでみてください。</p>
+          <div class="plan-pick-btns">
+            <button class="pick" type="button" data-pick="support" aria-pressed="false">必要な更新を、指示して<wbr>進めたい</button>
+            <button class="pick" type="button" data-pick="partner" aria-pressed="false">分析・改善まで<wbr>任せたい</button>
           </div>
-          <div class="term">
-            <dt>ご依頼</dt>
-            <dd>LINEまたはメールで依頼、最短当日に対応。</dd>
-          </div>
-          <div class="term">
-            <dt>受け入れ</dt>
-            <dd>10社まで</dd>
-          </div>
-        </dl>
-
-        <div class="prices-cta reveal">
-          <a class="btn" href="#contact">無料サイト診断を相談する</a>
+          <p class="plan-pick-result" id="js-pick-result" aria-live="polite"></p>
         </div>
+
+        <div class="plans" id="js-plans">
+          <article class="plan reveal" data-plan="support">
+            <p class="plan-tag">指示があれば動く運用</p>
+            <h3 class="plan-name">運用サポートプラン</h3>
+            <p class="plan-price">30,000<small>円／月</small></p>
+            <p class="plan-tax">税込</p>
+            <p class="plan-desc">ご指示いただいた更新・修正に、月4回まで対応します。「記事を載せたい」「ここを直したい」を、LINEやメールで依頼するプランです。</p>
+            <ul class="plan-list plan-list--detail">
+              <li><b>ブログ・実績の更新・テキスト修正</b><span>月4回まで。ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</span></li>
+              <li><b>定期的なすり合わせ</b><span>課題と次の施策を、一緒に確認します。</span></li>
+              <li><b>毎月の簡易的な分析レポート</b><span>アクセス数、どこから訪問されたか（流入元）、どこで離脱しているかを、毎月報告します。</span></li>
+              <li><b>サイトのバックアップ</b><span>サイトのデータを、毎月バックアップします。</span></li>
+              <li><b>基本整備</b><span>表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</span></li>
+            </ul>
+            <p class="plan-note">デザインの改修・改善、競合の分析、改善案の提出などは含まれません。<br>それらは「運用パートナープラン」で行います。</p>
+            <dl class="plan-terms">
+              <div class="term">
+                <dt>ご契約</dt>
+                <dd>最低3ヶ月。その後は、3ヶ月ごとに解約できます。</dd>
+              </div>
+              <div class="term">
+                <dt>ご依頼</dt>
+                <dd>LINEまたはメールで依頼、最短当日に対応。</dd>
+              </div>
+              <div class="term">
+                <dt>月4回を超える場合</dt>
+                <dd>他のご依頼の状況をみて、対応できる場合に、追加料金で承ります。料金は内容により変わります。</dd>
+              </div>
+            </dl>
+            <a class="btn plan-btn" href="#contact" data-plan-select="3万円（運用サポートプラン）">このプランで相談する</a>
+          </article>
+
+          <article class="plan plan--main reveal" data-plan="partner">
+            <p class="plan-tag">分析から改善まで進める運用</p>
+            <h3 class="plan-name">運用パートナープラン</h3>
+            <p class="plan-price">70,000<small>円／月</small></p>
+            <p class="plan-tax">税込</p>
+            <p class="plan-desc">数字の分析から改善案、実際の改善までを、毎月私が主体となって進めます。</p>
+            <p class="plan-list-head">行う作業（10項目）</p>
+            <ul class="plan-list plan-list--detail">
+              <li><b>ブログ・実績の更新・テキスト修正</b><span>月8回。ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</span></li>
+              <li><b>サイトのデザイン修正・改善</b><span>月16時間まで。分析の結果をもとに、見やすく伝わるデザインに改修・改善します。</span></li>
+              <li><b>サイトのリニューアル・ページ新規作成</b><span>月額内で対応します（追加費用なし）。制作期間中は運用・保守ができません。</span></li>
+              <li><b>毎月の分析レポート</b><span>目的・課題に合わせて共有します。電話・フォームの計測設定は最初の月に行います。</span></li>
+              <li><b>競合の分析</b><span>同業の競合サイトを調べ、立ち位置と改善点を整理します。</span></li>
+              <li><b>分析の改善案の提出</b><span>数字をもとに、こちらから改善案を提出します。</span></li>
+              <li><b>定期的なすり合わせ</b><span>課題と次の施策を、一緒に確認します。</span></li>
+              <li><b>サイトのバックアップ</b><span>サイトのデータを、毎月バックアップします。</span></li>
+              <li><b>Googleビジネスプロフィール（MEO）の整備</b><span>写真・営業時間・投稿を整え、マップで見つけてもらいやすくします。</span></li>
+              <li><b>基本整備</b><span>表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</span></li>
+            </ul>
+            <p class="plan-note"><a href="#services">各作業の詳しい内容はこちら</a></p>
+            <dl class="plan-terms">
+              <div class="term">
+                <dt>ご契約</dt>
+                <dd>最低契約期間はありません。ただし、制作期間中の解約はできません。</dd>
+              </div>
+              <div class="term">
+                <dt>ご依頼</dt>
+                <dd>LINEまたはメールで依頼、最短当日に対応。</dd>
+              </div>
+              <!-- 10社に達したら、下の「10社まで」を「受付を終了しました」に書き換え、このカードの「このプランで相談する」ボタンを外す -->
+              <div class="term">
+                <dt>受け入れ</dt>
+                <dd>10社まで</dd>
+              </div>
+            </dl>
+            <a class="btn plan-btn" href="#contact" data-plan-select="7万円（運用パートナープラン）">このプランで相談する</a>
+          </article>
+        </div>
+
+        <p class="plans-foot reveal">どちらにするか迷う場合は、<a href="#contact">無料サイト診断</a>で、サイトを見たうえでおすすめします。</p>
       </div>
     </section>
 
@@ -1022,8 +1119,20 @@
         </div>
         <div class="faq reveal">
           <details>
+            <summary>2つのプランの<wbr>違いは<wbr>何ですか？</summary>
+            <p class="faq-answer">運用サポートプラン（月額3万円）は、ご指示いただいた更新・修正に月4回まで対応し、基本整備と簡易的な分析レポートをお渡しするプランです。運用パートナープランは、月8回の更新に加えて、デザイン修正・改善（月16時間）、競合の分析、改善案の提出、MEO、リニューアルまでを、私が主体となって進めます。迷う場合は、無料サイト診断でご相談ください。</p>
+          </details>
+          <details>
+            <summary>プランは<wbr>途中で<wbr>変更できますか？</summary>
+            <p class="faq-answer">運用サポートプランから運用パートナープランへの変更はできます。運用パートナープランから運用サポートプランへの変更はできませんのでご了承ください。</p>
+          </details>
+          <details>
+            <summary>運用サポートで、月4回を<wbr>超える依頼は<wbr>できますか？</summary>
+            <p class="faq-answer">他のご依頼の状況をみて、対応できる場合に、追加料金で承ります。料金は内容により変わります。状況によっては、お受けできない場合もあります。</p>
+          </details>
+          <details>
             <summary>サイトがない場合も<wbr>利用可能ですか？</summary>
-            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、1年間ご利用いただいた場合は、そのサイトを無料でお譲りします。</p>
+            <p class="faq-answer">はい、可能です。私がデザインを手がけたサイトをご利用いただけます。また、サイトがなく、私が用意したサイトをご利用いただく場合は、1年間ご契約いただいたあと、解約時にそのサイトを無料でお譲りします（サイトのデータ、ドメイン、サーバーが対象です）。</p>
           </details>
           <details>
             <summary>個人事業主でも<wbr>申し込めますか？</summary>
@@ -1031,7 +1140,7 @@
           </details>
           <details>
             <summary>解約タイミングは<wbr>自由ですか？</summary>
-            <p class="faq-answer">はい、最低契約期間はありません。ただし、サイトのリニューアルやページの新規作成の制作期間中は、解約できませんのでご了承ください。</p>
+            <p class="faq-answer">運用パートナープランは、最低契約期間はありません。ただし、サイトのリニューアルやページの新規作成の制作期間中は、解約できませんのでご了承ください。運用サポートプランは、最低3ヶ月のご契約で、その後は3ヶ月ごとに解約できます。解約は、解約する月の20日までに、メールまたはLINEでご連絡ください。</p>
           </details>
           <details>
             <summary>どのくらいで<wbr>効果が出ますか？</summary>
@@ -1043,7 +1152,7 @@
           </details>
           <details>
             <summary>サイトのリニューアルや<wbr>ページの新規作成は<wbr>できますか？</summary>
-            <p class="faq-answer">はい、月額内で対応します。追加費用はかかりません。ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。また、制作期間中の解約はできませんのでご了承ください。</p>
+            <p class="faq-answer">運用パートナープランでは、月額内で対応します。追加費用はかかりません。ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。また、制作期間中の解約はできませんのでご了承ください。</p>
           </details>
           <details>
             <summary>他社が作ったサイトでも<wbr>大丈夫ですか？</summary>
@@ -1094,10 +1203,19 @@
               <label class="choice"><input type="radio" name="一番解決したいこと" value="その他">その他</label>
             </div>
           </fieldset>
+          <fieldset class="field field--wide">
+            <legend>ご希望のプラン</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="3万円（運用サポートプラン）">3万円（運用サポート）</label>
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="7万円（運用パートナープラン）">7万円（運用パートナー）</label>
+              <label class="choice"><input type="radio" name="ご希望のプラン" value="まだ決めていない" checked>まだ決めていない</label>
+            </div>
+          </fieldset>
           <div class="field field--wide">
             <label for="f-message">ご相談内容</label>
             <textarea id="f-message" name="ご相談内容" rows="6"></textarea>
           </div>
+          <label class="agree"><input type="checkbox" name="利用規約への同意" value="同意する" required><span><a href="/subscription/terms.html" target="_blank" rel="noopener">利用規約</a>に同意する</span></label>
           <label class="agree"><input type="checkbox" name="プライバシーポリシーへの同意" value="同意する" required><span><a href="/subscription/policy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label>
           <button class="btn contact-submit" type="submit">送信する</button>
         </form>
@@ -1110,6 +1228,8 @@
       <p class="footer-disclaimer">掲載している効果は目安であり、成果を保証するものではありません。</p>
       <ul class="footer-links">
         <li><a href="/">ポートフォリオ</a></li>
+        <li><a href="/subscription/tokushoho.html">特定商取引法に基づく表記</a></li>
+        <li><a href="/subscription/terms.html">利用規約</a></li>
         <li><a href="/subscription/policy.html">プライバシーポリシー</a></li>
       </ul>
       <p class="footer-copy">© 2026 原龍我</p>
@@ -1135,12 +1255,15 @@
     <p class="modal-label">作業 03</p>
     <h3 class="modal-title">サイトのデザイン改修・改善</h3>
     <p class="modal-lead">分析の結果をもとに、見やすさや伝わりやすさを考えて、サイトのデザインを改修・改善します。</p>
+    <dl class="modal-list">
+      <div><dt>対応できる時間</dt><dd>月16時間まで</dd></div>
+    </dl>
   </template>
   <template id="m-svc-3">
     <p class="modal-label">作業 02</p>
     <h3 class="modal-title">ブログ・実績の更新</h3>
     <dl class="modal-list">
-      <div><dt>更新回数</dt><dd>月4回</dd></div>
+      <div><dt>更新できる回数</dt><dd>月8回</dd></div>
     </dl>
     <p class="modal-lead">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
   </template>
@@ -1314,6 +1437,32 @@
         var step = 0.08;
         if (siblings.length > 1 && index > 0) el.style.transitionDelay = Math.min(index, 4) * step + "s";
         io.observe(el);
+      });
+    })();
+
+    // ---- プランの選び方ボタン／「このプランで相談する」でフォームのプランを選ぶ ----
+    (function () {
+      var plans = document.getElementById("js-plans");
+      var result = document.getElementById("js-pick-result");
+      var picks = document.querySelectorAll("[data-pick]");
+      if (!plans || !picks.length) return;
+      var messages = {
+        support: "「運用サポートプラン（月額3万円）」が合いそうです。必要な更新や修正を、指示して進めたい方向けです。",
+        partner: "「運用パートナープラン」が合いそうです。分析から改善案、実際の改善まで任せたい方向けです。"
+      };
+      picks.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-pick");
+          plans.setAttribute("data-picked", key);
+          picks.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          if (result) result.textContent = messages[key];
+        });
+      });
+      document.querySelectorAll("[data-plan-select]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var v = a.getAttribute("data-plan-select");
+          document.querySelectorAll('input[name="ご希望のプラン"]').forEach(function (r) { if (r.value === v) r.checked = true; });
+        });
       });
     })();
   </script>

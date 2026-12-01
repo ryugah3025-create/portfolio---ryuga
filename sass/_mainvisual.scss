@@ -291,6 +291,19 @@
     line-height: 0;
 }
 
+/* 検索エンジン・読み上げ用の見出し補足（画面には出さない。クリックで変わる文字とは別に、常に同じ内容を持たせる） */
+.mv-seo-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 // 「原龍我」
 .mv-copy-title-inner {
     display: inline-block;
