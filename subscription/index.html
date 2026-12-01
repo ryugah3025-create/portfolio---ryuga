@@ -354,6 +354,9 @@
 
     /* ---------- 実際にする作業（10項目） ---------- */
     /* 作業は2列のカードにする。1つずつ線で囲み、右下の「詳しく見る ＋」で、押すと中身が見られることを示す */
+    /* 上の余白の一部は padding にする（「やること」で飛んだとき、見出しが固定ヘッダーに隠れないように） */
+    .services-head { margin: 64px 0 36px; padding-top: 40px; }
+    .services-title { font-size: 24px; font-weight: 700; line-height: 1.5; }
     .services { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .service {
       display: flex;
@@ -437,6 +440,7 @@
 
     /* SPも2列のカードにする。短い説明は省いてコンパクトにし、右下に小さな「詳しく ＋」を置く */
     @media (max-width: 767px) {
+      .services-head { margin: 40px 0 28px; padding-top: 32px; }
       .services { grid-template-columns: 1fr 1fr; gap: 10px; }
       .service { gap: 12px; min-height: 104px; padding: 16px 14px; }
       /* 頭に「・」を付け、2行になっても2行目は文字の頭にそろえる */
@@ -484,7 +488,7 @@
     @media (max-width: 767px) {
       .about { grid-template-columns: 1fr; gap: 32px; }
       /* SPは画像とサイトへのボタンを中央に置く */
-      .about-photo { max-width: 200px; margin: 0 auto; }
+      .about-photo { width: 100%; max-width: 200px; margin: 0 auto; }
       .about-link { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
     }
 
@@ -813,8 +817,8 @@
       <a class="header-logo" href="/"><img src="/subscription/img/header-logo.png" alt="原龍我" width="225" height="225"></a>
       <nav class="header-nav" aria-label="ページ内">
         <a href="#issues">解決できること</a>
-        <a href="#price">料金</a>
         <a href="#tasks">やること</a>
+        <a href="#price">料金</a>
         <a href="#faq">Q&amp;A</a>
         <a class="btn" href="#contact">無料サイト診断を相談する</a>
       </nav>
@@ -938,6 +942,24 @@
             </li>
           </ol>
           <p class="flow-loop"><span aria-hidden="true">↻</span>そのあとは毎月、<wbr>数字を見ながら<wbr>分析と改善・運用を<wbr>行います。<br>都度課題が<wbr>出てくれば、<wbr>それも合わせて<wbr>解決していきます。</p>
+        </div>
+
+        <!-- 実際にする作業（どう解決するか。の中、進め方の下に置く） -->
+        <div class="services-head" id="tasks"><div class="reveal">
+          <h3 class="services-title">実際にする作業</h3>
+          <p class="section-lead">運用パートナープランでは、次の10項目を行います。運用サポートプランで行う作業には、「サポート」の印が付いています。気になる項目を押すと、中身をご覧いただけます。</p>
+        </div></div>
+        <div class="services reveal">
+          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">記事・実績・<wbr>テキスト修正</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート<small>月4回</small></span><span class="plan-chip is-on">パートナー<small>月8回</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">月16時間まで、<wbr>伝わるデザインに</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー<small>月16時間</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">最初から、<wbr>月額内で対応</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-1"><span class="service-name">競合の分析</span><span class="service-desc">立ち位置と<wbr>改善点を整理</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-4"><span class="service-name">毎月の<wbr>分析レポート</span><span class="service-desc">数字で分かる報告</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート<small>簡易</small></span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-5"><span class="service-name">分析の<wbr>改善案の<wbr>提出</span><span class="service-desc">分析をもとに<wbr>改善案を提出</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-6"><span class="service-name">定期的な<wbr>すり合わせ</span><span class="service-desc">課題と<wbr>次の施策を確認</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-7"><span class="service-name">サイトの<wbr>バックアップ</span><span class="service-desc">サイトの<wbr>データを保存</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-8"><span class="service-name">Googleビジネス<wbr>プロフィール<wbr>（MEO）の整備</span><span class="service-desc">マップで<wbr>見つけてもらう</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
+          <button class="service" type="button" data-modal="m-svc-9"><span class="service-name">基本整備</span><span class="service-desc">表示速度・<wbr>スマホ対応・<wbr>SSL</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
         </div>
       </div>
     </section>
@@ -1086,34 +1108,11 @@
       </div>
     </section>
 
-    <!-- ===== 実際にする作業 ===== -->
-    <section class="section section--sub" id="tasks">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label" data-num="05"><span>作業内容</span></p>
-          <h2 class="section-title">実際にする作業</h2>
-          <p class="section-lead">運用パートナープランでは、次の10項目を行います。運用サポートプランで行う作業には、「サポート」の印が付いています。気になる項目を押すと、中身をご覧いただけます。</p>
-        </div>
-        <div class="services reveal">
-          <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">記事・実績・<wbr>テキスト修正</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート<small>月4回</small></span><span class="plan-chip is-on">パートナー<small>月8回</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">月16時間まで、<wbr>伝わるデザインに</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー<small>月16時間</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-renewal"><span class="service-name">サイトの<wbr>リニューアル/<wbr>ページ新規作成</span><span class="service-desc">最初から、<wbr>月額内で対応</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-1"><span class="service-name">競合の分析</span><span class="service-desc">立ち位置と<wbr>改善点を整理</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-4"><span class="service-name">毎月の<wbr>分析レポート</span><span class="service-desc">数字で分かる報告</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート<small>簡易</small></span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-5"><span class="service-name">分析の<wbr>改善案の<wbr>提出</span><span class="service-desc">分析をもとに<wbr>改善案を提出</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-6"><span class="service-name">定期的な<wbr>すり合わせ</span><span class="service-desc">課題と<wbr>次の施策を確認</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-7"><span class="service-name">サイトの<wbr>バックアップ</span><span class="service-desc">サイトの<wbr>データを保存</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-8"><span class="service-name">Googleビジネス<wbr>プロフィール<wbr>（MEO）の整備</span><span class="service-desc">マップで<wbr>見つけてもらう</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-          <button class="service" type="button" data-modal="m-svc-9"><span class="service-name">基本整備</span><span class="service-desc">表示速度・<wbr>スマホ対応・<wbr>SSL</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート</span><span class="plan-chip is-on">パートナー</span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 自己紹介 ===== -->
-    <section class="section" id="about">
+    <section class="section section--sub" id="about">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label" data-num="06"><span>自己紹介</span></p>
+          <p class="section-label" data-num="05"><span>自己紹介</span></p>
           <!-- SPだけ、見出しを「番号 ── 自己紹介」のすぐ下（画像の上）に出す。PCは右側の名前の上に出す -->
           <h2 class="section-title about-title about-title--sp">自己紹介</h2>
         </div>
@@ -1134,10 +1133,10 @@
     </section>
 
     <!-- ===== Q&A ===== -->
-    <section class="section section--sub" id="faq">
+    <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label" data-num="07"><span>よくある質問</span></p>
+          <p class="section-label" data-num="06"><span>よくある質問</span></p>
           <h2 class="section-title">よくあるご質問</h2>
         </div>
         <div class="faq reveal">
