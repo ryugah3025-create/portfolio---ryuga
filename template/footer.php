@@ -28,6 +28,7 @@ if (empty($endingHide)) :
                     <li><a href="/blog/index.php">BLOG</a></li>
                     <li><a href="/works/index.php">WORKS</a></li>
                     <li><a href="/about/index.php">ABOUT</a></li>
+                    <li><a href="/subscription/">サブスク</a></li>
                     <li><a href="/contact/">CONTACT</a></li>
                 </ul>
             </nav>
