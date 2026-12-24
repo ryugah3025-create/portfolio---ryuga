@@ -784,6 +784,16 @@
     .modal-list > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
     .modal-list dt { font-weight: 700; }
     .modal-list dd { color: var(--ink-soft); }
+    /* プランごとの内容。含まれるプランは黒い線と黒いラベル、含まれないプランは点線と薄い文字（作業カードの印と同じ考え方） */
+    .modal-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .modal-plans-head { grid-column: 1 / -1; font-size: 14px; font-weight: 700; }
+    .modal-plan { padding: 16px 18px 18px; border: 1px solid var(--ink); border-radius: var(--radius); }
+    .modal-plan-name { display: inline-block; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.4; }
+    .modal-plan-text { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+    .modal-plan.is-off { border-color: var(--line); border-style: dashed; }
+    .modal-plan.is-off .modal-plan-name { border-color: var(--line); background: none; color: var(--ink-faint); font-weight: 500; }
+    .modal-plan.is-off .modal-plan-text { color: var(--ink-faint); }
+    .modal-note { margin-top: 12px; font-size: 13px; color: var(--ink-faint); }
     .modal-bullets { margin-top: 20px; }
     .modal-bullets li { position: relative; padding-left: 1.2em; font-size: 15px; color: var(--ink-soft); }
     .modal-bullets li + li { margin-top: 8px; }
@@ -793,6 +803,8 @@
       .modal-inner { padding: 56px 20px 28px; }
       .modal-title { font-size: 22px; }
       .modal-list > div { grid-template-columns: 1fr; gap: 4px; }
+      .modal-plans { grid-template-columns: 1fr; gap: 8px; }
+      .modal-plan { padding: 14px 16px; }
     }
     /* 外部リンクの矢印。矢印の文字はスマホで絵文字になり見た目が変わるので、線画のアイコンにする */
     .icon-ext { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; vertical-align: -1px; }
@@ -1272,60 +1284,104 @@
     <p class="modal-label">作業 04</p>
     <h3 class="modal-title">競合の分析</h3>
     <p class="modal-lead">同業の競合サイトを調べ、立ち位置と改善点を整理します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-2">
     <p class="modal-label">作業 02</p>
     <h3 class="modal-title">サイトのデザイン改修・改善</h3>
     <p class="modal-lead">分析の結果をもとに、見やすさや伝わりやすさを考えて、サイトのデザインを改修・改善します。</p>
-    <dl class="modal-list">
-      <div><dt>対応できる時間</dt><dd>月16時間まで</dd></div>
-    </dl>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月16時間まで。</p></div>
+    </div>
   </template>
   <template id="m-svc-3">
     <p class="modal-label">作業 01</p>
     <h3 class="modal-title">ブログ・実績の更新</h3>
-    <dl class="modal-list">
-      <div><dt>更新できる回数</dt><dd>月8回</dd></div>
-    </dl>
-    <p class="modal-lead">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
+    <p class="modal-lead">ブログや実績の記事を載せたり、テキストを修正したりします。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">月4回まで。超える場合は、他のご依頼の状況をみて、対応できる場合に追加料金で承ります（料金は内容により変わります）。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月8回まで。</p></div>
+    </div>
+    <p class="modal-note">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
   </template>
   <template id="m-svc-4">
     <p class="modal-label">作業 05</p>
     <h3 class="modal-title">毎月の分析レポート</h3>
-    <p class="modal-lead">目的・課題に合わせて、毎月分析レポートを共有します。電話・フォームの計測の設定は、最初の月に行います。</p>
+    <p class="modal-lead">サイトの数字をまとめて、毎月ご報告します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">簡易的なレポートです。アクセス数、どこから訪問されたか（流入元）、どこで離脱しているかを、毎月報告します。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">目的・課題に合わせた分析レポートを、毎月共有します。電話・フォームの計測の設定は、最初の月に行います。</p></div>
+    </div>
   </template>
   <template id="m-svc-5">
     <p class="modal-label">作業 06</p>
     <h3 class="modal-title">分析の改善案の提出</h3>
     <p class="modal-lead">数字をもとに、こちらから改善案を提出します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-6">
     <p class="modal-label">作業 07</p>
     <h3 class="modal-title">定期的なすり合わせ</h3>
     <p class="modal-lead">課題と次の施策を、一緒に確認します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-7">
     <p class="modal-label">作業 08</p>
     <h3 class="modal-title">サイトのバックアップ</h3>
     <p class="modal-lead">サイトのデータを、毎月バックアップします。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-8">
     <p class="modal-label">作業 09</p>
     <h3 class="modal-title">Googleビジネスプロフィール（MEO）の整備</h3>
     <p class="modal-lead">Googleマップで見つけてもらいやすくするため、写真・営業時間・投稿を整えます。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-9">
     <p class="modal-label">作業 10</p>
     <h3 class="modal-title">基本整備</h3>
     <p class="modal-lead">表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
 
   <template id="m-renewal">
     <p class="modal-label">作業 03</p>
     <h3 class="modal-title">サイトのリニューアル/ページ新規作成</h3>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月額内で対応します（追加費用なし）。</p></div>
+    </div>
     <ul class="modal-bullets">
-      <li>月額内で対応します。追加費用はかかりません。</li>
-      <li>ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</li>
+      <li>制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回5,000円です。</li>
       <li>制作期間中の解約はできませんのでご了承ください。</li>
     </ul>
   </template>
