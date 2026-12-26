@@ -546,7 +546,7 @@
     .results-lead { margin-bottom: 24px; font-size: 16px; font-weight: 700; }
 
     /* ---------- 実績カード ---------- */
-    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; list-style: none; padding: 0; }
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 0; list-style: none; padding: 0; }
     .case { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
     .case-body { padding: 28px 24px; }
     .case-industry { font-size: 13px; color: var(--ink-faint); }
@@ -972,31 +972,7 @@
           <p class="section-label" data-num="03"><span>実績</span></p>
           <h2 class="section-title">制作・運用の実績</h2>
         </div>
-        <!-- 数値を変えるときは、1業種につき aria-label・.chart-total・--v・.bar-value の4か所を直す。
-             --max は縦軸の上限。業種を増やすときは、.result を丸ごとコピーして下に足す -->
-        <p class="results-lead reveal">現在、運用サポートプランで2社の運用を担当しています。</p>
-        <div class="reveal" id="js-results">
-          <div class="results">
-            <div class="result is-active" data-industry="医療関係">
-              <figure class="chart" role="img" aria-label="訪問看護ステーション 中川（医療関係・運用サポートの更新・修正で運用）、検索からの訪問数。運用前1.0倍、現在1.4倍。">
-                <div>
-                  <p class="chart-industry">訪問看護ステーション 中川（医療関係）</p>
-                  <p class="chart-plan">運用サポート（更新・修正）で運用</p>
-                  <p class="chart-metric">検索からの訪問数</p>
-                  <p class="chart-total">1.4<small>倍</small></p>
-                </div>
-                <div class="chart-body">
-                  <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
-                    <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
-                    <div class="bar bar--now" style="--v:1.4"><span class="bar-fill"></span><span class="bar-value">1.4倍</span><span class="bar-name">現在</span></div>
-                  </div></div>
-                </div>
-              </figure>
-              <p class="result-note">※3ヶ月時点での計測結果になります</p>
-            </div>
-          </div>
-        </div>
-
+        <p class="results-lead reveal">現在、3社の運用を担当しています。</p>
         <ul class="cases reveal">
           <li class="case">
             <div class="case-body">
