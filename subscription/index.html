@@ -542,6 +542,20 @@
       .chart-plot { height: 200px; }
     }
 
+
+    /* ---------- 実績カード ---------- */
+    .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; list-style: none; padding: 0; }
+    .case { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+    .case-img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .case-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+    .case-industry { font-size: 13px; color: var(--ink-faint); }
+    .case-name { margin-top: 4px; font-size: 20px; font-weight: 700; line-height: 1.4; }
+    .case-text { margin-top: 12px; font-size: 15px; line-height: 1.8; }
+    .case-meta { margin-top: 12px; font-size: 13px; color: var(--ink-faint); }
+    .case-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 20px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+    .case-link .icon-ext { width: 14px; height: 14px; }
+    @media (max-width: 767px) { .cases { grid-template-columns: 1fr; margin-top: 40px; } }
+
     /* ---------- 料金・プラン ---------- */
     .plan-pick { margin-bottom: 40px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); text-align: center; }
     .plan-pick-q { font-weight: 700; }
@@ -952,21 +966,21 @@
       </div>
     </section>
 
-    <!-- ===== 運用実績 ===== -->
+    <!-- ===== 実績 ===== -->
     <section class="section section--sub" id="works">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-label" data-num="03"><span>実績</span></p>
-          <h2 class="section-title">運用実績</h2>
+          <h2 class="section-title">制作・運用の実績</h2>
         </div>
         <!-- 数値を変えるときは、1業種につき aria-label・.chart-total・--v・.bar-value の4か所を直す。
              --max は縦軸の上限。業種を増やすときは、.result を丸ごとコピーして下に足す -->
         <div class="reveal" id="js-results">
           <div class="results">
             <div class="result is-active" data-industry="医療関係">
-              <figure class="chart" role="img" aria-label="医療関係（運用サポートの更新・修正で運用）、検索からの訪問数。運用前1.0倍、現在1.4倍。">
+              <figure class="chart" role="img" aria-label="訪問看護ステーション 中川（医療関係・運用サポートの更新・修正で運用）、検索からの訪問数。運用前1.0倍、現在1.4倍。">
                 <div>
-                  <p class="chart-industry">医療関係</p>
+                  <p class="chart-industry">訪問看護ステーション 中川（医療関係）</p>
                   <p class="chart-plan">運用サポート（更新・修正）で運用</p>
                   <p class="chart-metric">検索からの訪問数</p>
                   <p class="chart-total">1.4<small>倍</small></p>
@@ -980,25 +994,41 @@
               </figure>
               <p class="result-note">※3ヶ月時点での計測結果になります</p>
             </div>
-            <div class="result" data-industry="広告関係">
-              <figure class="chart" role="img" aria-label="広告関係（運用パートナーを契約中）、検索からの訪問数。運用前1.0倍、現在2.5倍。">
-                <div>
-                  <p class="chart-industry">広告関係</p>
-                  <p class="chart-plan">運用パートナーを契約中</p>
-                  <p class="chart-metric">検索からの訪問数</p>
-                  <p class="chart-total">2.5<small>倍</small></p>
-                </div>
-                <div class="chart-body">
-                  <div class="chart-plot" style="--max:2.5"><div class="chart-bars">
-                    <div class="bar" style="--v:1"><span class="bar-fill"></span><span class="bar-value">1.0倍</span><span class="bar-name">運用前</span></div>
-                    <div class="bar bar--now" style="--v:2.5"><span class="bar-fill"></span><span class="bar-value">2.5倍</span><span class="bar-name">現在</span></div>
-                  </div></div>
-                </div>
-              </figure>
-              <p class="result-note">※3ヶ月時点での計測結果になります</p>
-            </div>
           </div>
         </div>
+
+        <ul class="cases reveal">
+          <li class="case">
+            <img class="case-img" src="/images/works/nakagawa.jpg" alt="訪問看護ステーション 中川のサイト" width="1024" height="684" loading="lazy">
+            <div class="case-body">
+              <p class="case-industry">訪問看護（医療関係）</p>
+              <h3 class="case-name">訪問看護ステーション 中川</h3>
+              <p class="case-text">看護を必要とする方やご家族に、中川様の良さが伝わるサイトを制作。公開後は、分析をもとに修正・更新を続けています。</p>
+              <p class="case-meta">担当：企画・設計・デザイン・開発・運用</p>
+              <a class="case-link" href="https://houmon-nakagawa.site/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+          </li>
+          <li class="case">
+            <img class="case-img" src="/images/works/musashiya.jpg" alt="武蔵家 松戸店のQRサイト" width="1024" height="684" loading="lazy">
+            <div class="case-body">
+              <p class="case-industry">ラーメン店</p>
+              <h3 class="case-name">武蔵家 松戸店</h3>
+              <p class="case-text">待ち時間や行列で見てもらうQRサイト。来店前の期待感を高める内容にしました。公開後の修正・更新は、ご連絡のたびに私が直接対応しています。</p>
+              <p class="case-meta">担当：企画・設計・デザイン・開発・更新対応</p>
+              <a class="case-link" href="http://matsudo-musashiya.site/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+          </li>
+          <li class="case">
+            <img class="case-img" src="/images/works/portfolio.jpg" alt="原龍我のポートフォリオサイト" width="1024" height="684" loading="lazy">
+            <div class="case-body">
+              <p class="case-industry">自社サイト（ポートフォリオ）</p>
+              <h3 class="case-name">原龍我のサイト</h3>
+              <p class="case-text">私自身のサイトです。企画から開発までを自分で行い、検索・Googleマップ・AI検索を意識した運用のやり方を、実際に試しています。</p>
+              <p class="case-meta">担当：企画・設計・デザイン・開発・運用</p>
+              <a class="case-link" href="https://ryuga325.digick.jp/" target="_blank" rel="noopener">サイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external"/></svg></a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
