@@ -1,0 +1,326 @@
+/* ==========================================================
+   記事ページ（single.php）
+   デザイン：PC 1600px 幅で 画像 739px ／ 余白 63px ／ 本文 559px
+   記事のデザインは .bs--image / --gallery / --sections / --text
+   ========================================================== */
+.bs {
+	--bs-ink: #000;
+	--bs-sub: #8a8a8a;
+	--bs-line: #e6e6e6;
+	--bs-font: "Noto Sans JP", sans-serif;
+	--bs-ease: cubic-bezier(.16, 1, .3, 1);
+	--bs-media: 54.3%;  /* 739 / 1361 */
+	--bs-gap: 4.63%;    /* 63 / 1361 */
+	padding: clamp(96px, 13.2vw, 211px) 0 clamp(96px, 10vw, 160px);
+	color: var(--bs-ink);
+}
+/* サイト全体の * { font-family: Lato } を上書き */
+.bs,
+.bs * {
+	font-family: var(--bs-font);
+	font-style: normal;
+}
+
+.bs-article {
+	width: min(1361px, 85vw);
+	margin-left: auto; /* PCは画面の中央に */
+	margin-right: auto;
+}
+
+/* ---------- タイトル・日付 ---------- */
+.bs-head {
+	margin-bottom: clamp(28px, 2.6vw, 41px);
+}
+.bs-title {
+	margin: 0;
+	font-size: clamp(24px, 2.25vw, 36px);
+	font-weight: 700;
+	line-height: 1.4;
+	letter-spacing: .02em;
+}
+.bs-date {
+	display: block;
+	margin-bottom: 10px;
+	font-size: clamp(14px, 1.25vw, 20px);
+	line-height: 1.4;
+	letter-spacing: .02em;
+}
+.bs-cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 14px 0 0;
+}
+.bs-cats a {
+	padding: 4px 12px;
+	border: 1px solid var(--bs-line);
+	border-radius: 999px;
+	font-size: 12px;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color .3s ease, border-color .3s ease;
+}
+.bs-cats a:hover { background: #f4f4f4; border-color: #d4d4d4; }
+
+/* ---------- 本文 ---------- */
+.bs-body {
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 40px;
+	letter-spacing: .02em;
+	overflow-wrap: anywhere;
+}
+.bs-body > :first-child { margin-top: 0; }
+.bs-body p,
+.bs-body li {
+	margin: 0;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	letter-spacing: inherit;
+}
+.bs-body h2,
+.bs-body h3,
+.bs-body h4 {
+	margin: 2em 0 .5em;
+	font-weight: 900;
+	line-height: 1.6;
+}
+.bs-body h2 { font-size: 24px; }
+.bs-body h3 { font-size: 20px; }
+.bs-body h4 { font-size: 17px; }
+.bs-body a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: .25em;
+	text-decoration-thickness: 1px;
+}
+.bs-body a:hover { text-decoration-thickness: 2px; }
+.bs-body ul,
+.bs-body ol { margin: 0; padding-left: 1.4em; }
+.bs-body blockquote {
+	margin: 1.5em 0;
+	padding: .2em 0 .2em 1.2em;
+	border-left: 3px solid var(--bs-line);
+	color: #555;
+}
+.bs-body figure,
+.bs-body .wp-block-image { margin: 32px 0; }
+.bs-body img { display: block; max-width: 100%; height: auto; }
+.bs-body figcaption {
+	margin-top: 8px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--bs-sub);
+}
+.bs-body hr {
+	margin: 48px 0;
+	border: 0;
+	border-top: 1px solid var(--bs-line);
+}
+.bs-body code { padding: .1em .35em; background: #f4f4f4; border-radius: 4px; font-family: ui-monospace, monospace; font-size: .9em; }
+.bs-body pre { padding: 1em 1.2em; background: #f4f4f4; border-radius: 8px; overflow-x: auto; line-height: 1.8; }
+.bs-body pre code { padding: 0; background: none; }
+.bs-body .wp-block-embed iframe { max-width: 100%; }
+
+/* ---------- 画像 ---------- */
+.bs-media { margin: 0; }
+.bs-media > img {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: #f2f2f2;
+}
+
+/* 選択式：大きな画像＋小さな画像 */
+.bs-gallery-main {
+	position: relative;
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	background: #f2f2f2;
+}
+.bs-gallery-main img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+	transform: scale(1.04);
+	transition: opacity .6s ease, transform 1.2s var(--bs-ease);
+}
+.bs-gallery-main img.is-on {
+	opacity: 1;
+	transform: none;
+}
+.bs-gallery-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 5.5%; /* 41 / 739 */
+	margin: clamp(16px, 2.1vw, 33px) 0 0;
+	padding: 0;
+	list-style: none;
+}
+.bs-gallery-thumbs li { width: 23.5%; } /* 174 / 739 */
+.bs-gallery-thumb {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: #f2f2f2;
+	cursor: pointer;
+	opacity: .45;
+	transition: opacity .35s ease;
+}
+.bs-gallery-thumb img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+.bs-gallery-thumb:hover { opacity: .8; }
+.bs-gallery-thumb.is-on { opacity: 1; }
+.bs-gallery-thumb:focus-visible { outline: 2px solid var(--bs-ink); outline-offset: 3px; }
+
+/* ---------- 画像あり／記事も複数：画像は左（交互に右）。本文は横から始まり、画像の下は全幅に回り込む ---------- */
+.bs--image .bs-sec,
+.bs--sections .bs-sec { display: flow-root; }
+.bs--image .bs-media,
+.bs--sections .bs-media {
+	float: left;
+	width: var(--bs-media);
+	margin: 0 var(--bs-gap) 32px 0;
+}
+.bs--sections .bs-sec.is-flip .bs-media {
+	float: right;
+	margin: 0 0 32px var(--bs-gap);
+}
+.bs--sections .bs-sec + .bs-sec { margin-top: clamp(64px, 7.5vw, 120px); }
+
+/* ---------- 選択式：画像は左の列、本文は右の列（回り込まない）。画像は読んでいる間ついてくる ---------- */
+.bs--gallery .bs-sec {
+	display: grid;
+	grid-template-columns: var(--bs-media) minmax(0, 1fr);
+	column-gap: var(--bs-gap);
+	align-items: start;
+}
+.bs--gallery .bs-media {
+	position: sticky;
+	top: 40px;
+}
+
+/* ---------- 画像なし：読みやすい幅（559px）の列を、PCでは画面の中央に ---------- */
+.bs--text .bs-body { max-width: 35em; } /* 559px */
+@media (min-width: 768px) {
+	.bs--text .bs-article { width: min(560px, 85vw); }
+}
+
+/* ---------- 前後の記事：← 前の記事 ｜ 一覧に戻る ｜ 次の記事 → ---------- */
+.bs-nav {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 24px 40px;
+	width: min(900px, 85vw); /* 中央に。左下の顔アイコンと重ならない幅 */
+	margin: clamp(72px, 8vw, 128px) auto 0;
+	padding-top: 32px;
+	border-top: 1px solid var(--bs-line);
+}
+.bs-nav a {
+	color: inherit;
+	text-decoration: none;
+}
+.bs-nav-back {
+	padding: 12px 28px;
+	border: 1px solid var(--bs-ink);
+	border-radius: 999px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	transition: background-color .3s ease, color .3s ease;
+}
+.bs-nav-back:hover { background: var(--bs-ink); color: #fff; }
+.bs-nav-prev,
+.bs-nav-next {
+	display: grid;
+	gap: 4px;
+	max-width: 32em;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+.bs-nav-next { justify-self: end; text-align: right; }
+.bs-nav-prev span,
+.bs-nav-next span {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--bs-sub);
+}
+.bs-nav-prev span::before { content: "← "; }
+.bs-nav-next span::after { content: " →"; }
+.bs-nav-prev:hover,
+.bs-nav-next:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+/* ---------- 出てくるときの動き ---------- */
+.bs-sec .bs-media,
+.bs-sec .bs-text {
+	animation: bs-in 1s var(--bs-ease) both;
+}
+.bs-sec .bs-text { animation-delay: .12s; }
+@keyframes bs-in {
+	from { opacity: 0; transform: translateY(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bs-sec .bs-media,
+	.bs-sec .bs-text { animation: none; }
+	.bs-gallery-main img { transition: none; }
+}
+
+/* ---------- スマホ：タイトル → 日付 → 画像 → 本文 の順に縦に並べる ---------- */
+@media (max-width: 767px) {
+	.bs { padding: 88px 0 96px; }
+	.bs-article,
+	.bs-nav {
+		width: auto;
+		margin-left: 7vw;
+		margin-right: 7vw;
+	}
+	.bs .bs-sec { /* PCの回り込み（.bs--image .bs-sec など）より優先 */
+		display: flex;
+		flex-direction: column;
+	}
+	.bs-sec .bs-text { display: contents; }
+	.bs-head { order: -1; margin-bottom: 20px; }
+	.bs-title { font-size: 22px; }
+	.bs-date { font-size: 13px; margin-bottom: 6px; }
+	.bs--image .bs-media,
+	.bs--sections .bs-media,
+	.bs--sections .bs-sec.is-flip .bs-media,
+	.bs--gallery .bs-media {
+		position: static;
+		float: none;
+		width: 100%;
+		margin: 0 0 28px;
+	}
+	.bs-body { font-size: 15px; line-height: 36px; }
+	.bs-body h2 { font-size: 20px; }
+	.bs-body h3 { font-size: 18px; }
+	.bs--text .bs-body { max-width: none; }
+	/* スマホ：前の記事・次の記事を左右に並べ、一覧に戻るはその下に */
+	.bs-nav {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 28px 20px;
+		align-items: start;
+	}
+	.bs-nav-prev { grid-column: 1; grid-row: 1; }
+	.bs-nav-next { grid-column: 2; grid-row: 1; }
+	.bs-nav-back { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+	.bs-nav-prev,
+	.bs-nav-next { font-size: 13px; }
+	.bs-sec .bs-head,
+	.bs-sec .bs-body { animation: bs-in 1s var(--bs-ease) both; }
+	.bs-sec .bs-body { animation-delay: .12s; }
+}

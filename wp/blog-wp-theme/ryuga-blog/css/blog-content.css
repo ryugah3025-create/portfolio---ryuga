@@ -1,0 +1,89 @@
+/* 記事本文（WordPressの編集画面で書いた内容）用。基本の見た目は /css/blog-article.css */
+.blog-paper-cats {
+  margin: 1em 0 0;
+  text-align: center;
+  font-size: max(14px, 3.2cqw);
+}
+.blog-paper-cats a {
+  display: inline-block;
+  margin: 0 0.4em;
+  color: #4a4646;
+}
+.blog-paper-body h2,
+.blog-paper-body h3,
+.blog-paper-body h4 {
+  margin: 2.4em 0 0.8em;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.blog-paper-body h2 { font-size: 1.3em; }
+.blog-paper-body h3 { font-size: 1.15em; }
+.blog-paper-body h4 { font-size: 1em; }
+.blog-paper-body h2 + p,
+.blog-paper-body h3 + p,
+.blog-paper-body h4 + p {
+  margin-top: 0;
+}
+.blog-paper-body a {
+  color: #000;
+  text-decoration: underline;
+}
+.blog-paper-body strong {
+  font-weight: 700;
+}
+.blog-paper-body img {
+  max-width: 100%;
+  height: auto;
+}
+.blog-paper-body figure,
+.blog-paper-body .wp-block-image {
+  margin: 2em auto;
+}
+.blog-paper-body figcaption {
+  margin-top: 0.4em;
+  font-size: 0.75em;
+  line-height: 1.6;
+}
+.blog-paper-body ul,
+.blog-paper-body ol {
+  display: inline-block;
+  margin: 1.2em auto 0;
+  padding-left: 1.4em;
+  text-align: left;
+  line-height: 2;
+}
+.blog-paper-body ul { list-style: disc; }
+.blog-paper-body ol { list-style: decimal; }
+.blog-paper-body blockquote {
+  margin: 1.6em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid #4a4646;
+  text-align: left;
+  line-height: 2;
+}
+.blog-paper-body hr {
+  width: 40%;
+  margin: 2.4em auto;
+  border: 0;
+  border-top: 1px dashed #4a4646;
+}
+.blog-paper-body pre,
+.blog-paper-body code {
+  font-family: monospace;
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: left;
+}
+.blog-paper-body pre {
+  overflow-x: auto;
+  padding: 1em;
+  background: rgba(255, 255, 255, 0.6);
+}
+.blog-paper-body .wp-block-embed iframe {
+  max-width: 100%;
+}
+.blog-list-empty {
+  padding: 10vh 0;
+  text-align: center;
+  font-family: "Zen Kurenaido", sans-serif;
+}

@@ -1,0 +1,10 @@
+/*
+Theme Name: Ryuga Blog
+Description: ryuga325.digick.jp のブログ（/blog/）用テーマ。サイト本体の template/header.php・footer.php と、/css・/js をそのまま使う。
+Author: 原龍我
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: ryuga-blog
+*/
+/* 見た目はサイト本体の /css/blog-fv-figma.css・/css/blog-article.css を使う。記事本文の追加スタイルは css/blog-content.css */

@@ -354,6 +354,9 @@
 
     /* ---------- 実際にする作業（10項目） ---------- */
     /* 作業は2列のカードにする。1つずつ線で囲み、右下の「詳しく見る ＋」で、押すと中身が見られることを示す */
+    /* 上の余白の一部は padding にする（「やること」で飛んだとき、見出しが固定ヘッダーに隠れないように） */
+    .services-head { margin: 64px 0 36px; padding-top: 40px; }
+    .services-title { font-size: 24px; font-weight: 700; line-height: 1.5; }
     .services { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .service {
       display: flex;
@@ -435,14 +438,9 @@
     .flow-loop { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; margin-top: 36px; padding-top: 28px; border-top: 1px dashed var(--line); font-size: 18px; line-height: 1.7; }
     .flow-loop span { font-size: 44px; line-height: 1; color: var(--cta); }
 
-    /* 進め方のあとに、実際にする作業（10項目）を出す */
-    .services-head { margin: 88px 0 28px; }
-    .services-title { font-size: 20px; font-weight: 700; }
-    .services-lead { margin-top: 8px; color: var(--ink-soft); font-size: 15px; }
-
-
     /* SPも2列のカードにする。短い説明は省いてコンパクトにし、右下に小さな「詳しく ＋」を置く */
     @media (max-width: 767px) {
+      .services-head { margin: 40px 0 28px; padding-top: 32px; }
       .services { grid-template-columns: 1fr 1fr; gap: 10px; }
       .service { gap: 12px; min-height: 104px; padding: 16px 14px; }
       /* 頭に「・」を付け、2行になっても2行目は文字の頭にそろえる */
@@ -490,7 +488,7 @@
     @media (max-width: 767px) {
       .about { grid-template-columns: 1fr; gap: 32px; }
       /* SPは画像とサイトへのボタンを中央に置く */
-      .about-photo { max-width: 200px; margin: 0 auto; }
+      .about-photo { width: 100%; max-width: 200px; margin: 0 auto; }
       .about-link { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
     }
 
@@ -501,9 +499,11 @@
     .js .result { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
     .js .result.is-active { opacity: 1; visibility: visible; }
     .chart { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; padding: 48px; border: 1px solid var(--line); border-radius: var(--radius); }
-    .chart-industry { font-size: 15px; font-weight: 700; line-height: 1.5; }
-    .chart-plan { margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
-    .chart-metric { margin-top: 24px; font-size: 18px; font-weight: 700; line-height: 1.5; }
+    /* どちらのプランの実績かを、黒いラベルでいちばん上に出す */
+    .chart-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .chart-plan b { padding: 10px 20px; border-radius: 999px; background: var(--cta); color: #fff; font-size: 18px; white-space: nowrap; }
+    .chart-industry { margin-top: 24px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+    .chart-metric { margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.5; }
     .chart-total { margin-top: 4px; font-size: clamp(72px, 9vw, 104px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
     .chart-total small { font-size: .5em; }
     .chart-body { min-width: 0; padding: 64px 0 44px; }
@@ -530,14 +530,19 @@
       .bar--now { --d: .5s; }
     }
 
-    /* 業種の切り替え（グラフが2つ以上のときだけ、JSで作る） */
-    .result-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; }
-    .result-nav button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; cursor: pointer; }
-    .result-nav button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+    /* プランの切り替え（グラフが2つ以上のときだけ、JSで作る） */
+    .result-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .result-nav button { min-height: 60px; padding: 8px 16px; border: 1px solid var(--cta); border-radius: 999px; background: none; color: var(--cta); font-size: 18px; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
+    @media (hover: hover) { .result-nav button:hover { background: var(--cta); color: #fff; } }
+    .result-nav button[aria-pressed="true"] { background: var(--cta); color: #fff; }
+    @media (max-width: 767px) {
+      .result-nav { gap: 8px; }
+      .result-nav button { min-height: 56px; padding: 8px; font-size: 15px; }
+    }
 
     @media (max-width: 767px) {
       .chart { grid-template-columns: 1fr; gap: 24px; padding: 28px 20px; }
-      .chart-metric { margin-top: 16px; font-size: 16px; }
+      .chart-metric { font-size: 16px; }
       .chart-total { font-size: 76px; }
       .chart-plot { height: 200px; }
     }
@@ -556,13 +561,15 @@
     @media (max-width: 767px) { .cases { grid-template-columns: 1fr; margin-top: 40px; } }
 
     /* ---------- 料金・プラン ---------- */
-    .plan-pick { margin-bottom: 40px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); text-align: center; }
-    .plan-pick-q { font-weight: 700; }
-    .plan-pick-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-    .pick { min-height: 56px; padding: 8px 28px; border: 1px solid var(--cta); border-radius: 999px; background: var(--bg); font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+    /* プランの選び方：「進め方」と同じ白地の枠・見出し、共通ボタン（.btn）と同じ形。2つのボタンは下のプランカードと同じ2列にする */
+    .plan-pick { margin-bottom: 24px; padding: 40px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .plan-pick-q { font-size: 24px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+    .plan-pick-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+    .pick { min-height: 60px; padding: 8px 24px; border: 1px solid var(--cta); border-radius: 999px; background: transparent; color: var(--cta); font-size: 17px; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; transition: background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
     @media (hover: hover) { .pick:hover { background: var(--cta); color: #fff; } }
     .pick[aria-pressed="true"] { background: var(--cta); color: #fff; }
-    .plan-pick-result { min-height: 1.8em; margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+    .plan-pick-result { color: var(--ink-soft); }
+    .plan-pick-result:not(:empty) { margin-top: 28px; padding-top: 24px; border-top: 1px dashed var(--line); }
 
     .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: stretch; }
     .plan {
@@ -572,13 +579,13 @@
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      transition: border-color .25s, opacity .25s, box-shadow .25s;
+      transition: border-color .25s, opacity .25s;
     }
     .plan--main { border-color: var(--line-strong); }
     /* ボタンで選んだプランを強調し、もう片方は少し薄くする */
-    .plans[data-picked] .plan { opacity: .55; }
+    .plans[data-picked] .plan { opacity: .55; border-color: var(--line); }
     .plans[data-picked="support"] .plan[data-plan="support"],
-    .plans[data-picked="partner"] .plan[data-plan="partner"] { opacity: 1; border-color: var(--line-strong); box-shadow: 0 0 0 2px var(--line-strong); }
+    .plans[data-picked="partner"] .plan[data-plan="partner"] { opacity: 1; border-color: var(--line-strong); }
     .plan-tag { font-size: 13px; font-weight: 700; color: var(--ink-faint); }
     .plan-name { margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.5; }
     .plan-price { margin-top: 16px; font-size: clamp(34px, 3.8vw, 46px); font-weight: 900; line-height: 1.2; }
@@ -609,7 +616,11 @@
     }
     @media (max-width: 767px) {
       .plan { padding: 28px 20px; }
-      .pick { width: 100%; }
+      .plan-pick { padding: 28px 20px; }
+      .plan-pick-q { font-size: 20px; }
+      .plan-pick-btns { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+      .pick { font-size: 16px; }
+      .plan-pick-result:not(:empty) { margin-top: 20px; padding-top: 20px; }
       .term { grid-template-columns: 1fr; gap: 4px; }
     }
 
@@ -786,6 +797,16 @@
     .modal-list > div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
     .modal-list dt { font-weight: 700; }
     .modal-list dd { color: var(--ink-soft); }
+    /* プランごとの内容。含まれるプランは黒い線と黒いラベル、含まれないプランは点線と薄い文字（作業カードの印と同じ考え方） */
+    .modal-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .modal-plans-head { grid-column: 1 / -1; font-size: 14px; font-weight: 700; }
+    .modal-plan { padding: 16px 18px 18px; border: 1px solid var(--ink); border-radius: var(--radius); }
+    .modal-plan-name { display: inline-block; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; line-height: 1.4; }
+    .modal-plan-text { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+    .modal-plan.is-off { border-color: var(--line); border-style: dashed; }
+    .modal-plan.is-off .modal-plan-name { border-color: var(--line); background: none; color: var(--ink-faint); font-weight: 500; }
+    .modal-plan.is-off .modal-plan-text { color: var(--ink-faint); }
+    .modal-note { margin-top: 12px; font-size: 13px; color: var(--ink-faint); }
     .modal-bullets { margin-top: 20px; }
     .modal-bullets li { position: relative; padding-left: 1.2em; font-size: 15px; color: var(--ink-soft); }
     .modal-bullets li + li { margin-top: 8px; }
@@ -795,6 +816,8 @@
       .modal-inner { padding: 56px 20px 28px; }
       .modal-title { font-size: 22px; }
       .modal-list > div { grid-template-columns: 1fr; gap: 4px; }
+      .modal-plans { grid-template-columns: 1fr; gap: 8px; }
+      .modal-plan { padding: 14px 16px; }
     }
     /* 外部リンクの矢印。矢印の文字はスマホで絵文字になり見た目が変わるので、線画のアイコンにする */
     .icon-ext { display: inline-block; width: 14px; height: 14px; flex-shrink: 0; vertical-align: -1px; }
@@ -819,7 +842,7 @@
       <a class="header-logo" href="/"><img src="/subscription/img/header-logo.png" alt="原龍我" width="225" height="225"></a>
       <nav class="header-nav" aria-label="ページ内">
         <a href="#issues">解決できること</a>
-        <a href="#services">やること</a>
+        <a href="#tasks">やること</a>
         <a href="#price">料金</a>
         <a href="#faq">Q&amp;A</a>
         <a class="btn" href="#contact">無料サイト診断を相談する</a>
@@ -904,7 +927,7 @@
       </div>
     </section>
 
-    <!-- ===== 何をしてくれるのか ===== -->
+    <!-- ===== どう解決するか（進め方） ===== -->
     <section class="section" id="services">
       <div class="wrap">
         <div class="section-head reveal">
@@ -946,10 +969,11 @@
           <p class="flow-loop"><span aria-hidden="true">↻</span>そのあとは毎月、<wbr>数字を見ながら<wbr>分析と改善・運用を<wbr>行います。<br>都度課題が<wbr>出てくれば、<wbr>それも合わせて<wbr>解決していきます。</p>
         </div>
 
-        <div class="services-head reveal">
+        <!-- 実際にする作業（どう解決するか。の中、進め方の下に置く） -->
+        <div class="services-head" id="tasks"><div class="reveal">
           <h3 class="services-title">実際にする作業</h3>
-          <p class="services-lead">運用パートナープランでは、次の10項目を行います。運用サポートプランで行う作業には、「サポート」の印が付いています。気になる項目を押すと、中身をご覧いただけます。</p>
-        </div>
+          <p class="section-lead">運用パートナープランでは、次の10項目を行います。運用サポートプランで行う作業には、「サポート」の印が付いています。気になる項目を押すと、中身をご覧いただけます。</p>
+        </div></div>
         <div class="services reveal">
           <button class="service" type="button" data-modal="m-svc-3"><span class="service-name">ブログ・<wbr>実績の更新</span><span class="service-desc">記事・実績・<wbr>テキスト修正</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-on">サポート<small>月4回</small></span><span class="plan-chip is-on">パートナー<small>月8回</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
           <button class="service" type="button" data-modal="m-svc-2"><span class="service-name">サイトの<wbr>デザイン<wbr>改修・改善</span><span class="service-desc">月16時間まで、<wbr>伝わるデザインに</span><span class="service-plans" aria-label="対応プラン"><span class="plan-chip is-off"><span class="sr-only">対応なし：</span>サポート</span><span class="plan-chip is-on">パートナー<small>月16時間</small></span></span><span class="service-icon" aria-hidden="true">詳しく<span class="service-icon-more">見る</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span></button>
@@ -1002,42 +1026,18 @@
       </div>
     </section>
 
-    <!-- ===== 自己紹介 ===== -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="section-label" data-num="04"><span>自己紹介</span></p>
-          <!-- SPだけ、見出しを「03 ── 自己紹介」のすぐ下（画像の上）に出す。PCは右側の名前の上に出す -->
-          <h2 class="section-title about-title about-title--sp">自己紹介</h2>
-        </div>
-        <div class="about">
-        <figure class="about-photo reveal"><img src="/subscription/img/work-ic02.png" alt="原龍我" width="874" height="1240" loading="lazy"></figure>
-        <div class="reveal">
-          <h2 class="section-title about-title about-title--pc">自己紹介</h2>
-          <p class="about-name"><small>ハラ リュウガ</small>原 龍我</p>
-          <div class="about-text">
-            <p>はじめまして。ホームページ制作・運用をしております、原龍我です。</p>
-            <p>ホームページはあるけれど、求人の応募や、新しいお客様が思うように増えない。原因は、サイトの出来ではなく、公開してからの運用にあるのかもしれません。</p>
-            <p>更新・分析・改善を、月額で私にお任せください。検索やGoogleマップ、AI検索で見つけてもらいやすくし、採用・集客・信用につながる状態を、一緒につくります。</p>
-          </div>
-          <a class="btn about-link" href="https://ryuga325.digick.jp/" target="_blank" rel="noopener">原龍我のサイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external" /></svg></a>
-        </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 料金 ===== -->
-    <section class="section section--sub" id="price">
+    <section class="section" id="price">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label" data-num="05"><span>料金・プラン</span></p>
+          <p class="section-label" data-num="04"><span>料金・プラン</span></p>
           <h2 class="section-title">料金・プラン</h2>
           <p class="section-lead">運用の進め方で、2つのプランから選べます。</p>
         </div>
 
         <!-- どちらが合うか、ボタンで選ぶと、合うプランが強調される（JSがなくても2つとも見える） -->
         <div class="plan-pick reveal" role="group" aria-label="プランの選び方">
-          <p class="plan-pick-q">どちらが合うか、選んでみてください。</p>
+          <p class="plan-pick-q">どちらが合うか、<wbr>選んでみてください。</p>
           <div class="plan-pick-btns">
             <button class="pick" type="button" data-pick="support" aria-pressed="false">必要な更新を、指示して<wbr>進めたい</button>
             <button class="pick" type="button" data-pick="partner" aria-pressed="false">分析・改善まで<wbr>任せたい</button>
@@ -1096,7 +1096,7 @@
               <li><b>Googleビジネスプロフィール（MEO）の整備</b><span>写真・営業時間・投稿を整え、マップで見つけてもらいやすくします。</span></li>
               <li><b>基本整備</b><span>表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</span></li>
             </ul>
-            <p class="plan-note"><a href="#services">各作業の詳しい内容はこちら</a></p>
+            <p class="plan-note"><a href="#tasks">各作業の詳しい内容はこちら</a></p>
             <dl class="plan-terms">
               <div class="term">
                 <dt>ご契約</dt>
@@ -1117,6 +1117,30 @@
         </div>
 
         <p class="plans-foot reveal">どちらにするか迷う場合は、<a href="#contact">無料サイト診断</a>で、サイトを見たうえでおすすめします（診断は無料で、診断後に契約を急かすことはありません）。</p>
+      </div>
+    </section>
+
+    <!-- ===== 自己紹介 ===== -->
+    <section class="section section--sub" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-label" data-num="05"><span>自己紹介</span></p>
+          <!-- SPだけ、見出しを「番号 ── 自己紹介」のすぐ下（画像の上）に出す。PCは右側の名前の上に出す -->
+          <h2 class="section-title about-title about-title--sp">自己紹介</h2>
+        </div>
+        <div class="about">
+        <figure class="about-photo reveal"><img src="/subscription/img/work-ic02.png" alt="原龍我" width="874" height="1240" loading="lazy"></figure>
+        <div class="reveal">
+          <h2 class="section-title about-title about-title--pc">自己紹介</h2>
+          <p class="about-name"><small>ハラ リュウガ</small>原 龍我</p>
+          <div class="about-text">
+            <p>はじめまして。ホームページ制作・運用をしております、原龍我です。</p>
+            <p>ホームページはあるけれど、求人の応募や、新しいお客様が思うように増えない。原因は、サイトの出来ではなく、公開してからの運用にあるのかもしれません。</p>
+            <p>更新・分析・改善を、月額で私にお任せください。検索やGoogleマップ、AI検索で見つけてもらいやすくし、採用・集客・信用につながる状態を、一緒につくります。</p>
+          </div>
+          <a class="btn about-link" href="https://ryuga325.digick.jp/" target="_blank" rel="noopener">原龍我のサイトを見る<svg class="icon-ext" aria-hidden="true"><use href="#icon-external" /></svg></a>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -1260,59 +1284,103 @@
     <p class="modal-label">作業 04</p>
     <h3 class="modal-title">競合の分析</h3>
     <p class="modal-lead">同業の競合サイトを調べ、立ち位置と改善点を整理します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-2">
     <p class="modal-label">作業 02</p>
     <h3 class="modal-title">サイトのデザイン改修・改善</h3>
     <p class="modal-lead">分析の結果をもとに、見やすさや伝わりやすさを考えて、サイトのデザインを改修・改善します。</p>
-    <dl class="modal-list">
-      <div><dt>対応できる時間</dt><dd>月16時間まで</dd></div>
-    </dl>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月16時間まで。</p></div>
+    </div>
   </template>
   <template id="m-svc-3">
     <p class="modal-label">作業 01</p>
     <h3 class="modal-title">ブログ・実績の更新</h3>
-    <dl class="modal-list">
-      <div><dt>更新できる回数</dt><dd>月8回</dd></div>
-    </dl>
-    <p class="modal-lead">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
+    <p class="modal-lead">ブログや実績の記事を載せたり、テキストを修正したりします。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">月4回まで。超える場合は、他のご依頼の状況をみて、対応できる場合に追加料金で承ります（料金は内容により変わります）。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月8回まで。</p></div>
+    </div>
+    <p class="modal-note">目安は、ブログ投稿1本やテキスト修正1回が、それぞれ1回です。</p>
   </template>
   <template id="m-svc-4">
     <p class="modal-label">作業 05</p>
     <h3 class="modal-title">毎月の分析レポート</h3>
-    <p class="modal-lead">目的・課題に合わせて、毎月分析レポートを共有します。電話・フォームの計測の設定は、最初の月に行います。</p>
+    <p class="modal-lead">サイトの数字をまとめて、毎月ご報告します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">簡易的なレポートです。アクセス数、どこから訪問されたか（流入元）、どこで離脱しているかを、毎月報告します。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">目的・課題に合わせた分析レポートを、毎月共有します。電話・フォームの計測の設定は、最初の月に行います。</p></div>
+    </div>
   </template>
   <template id="m-svc-5">
     <p class="modal-label">作業 06</p>
     <h3 class="modal-title">分析の改善案の提出</h3>
     <p class="modal-lead">数字をもとに、こちらから改善案を提出します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-6">
     <p class="modal-label">作業 07</p>
     <h3 class="modal-title">定期的なすり合わせ</h3>
     <p class="modal-lead">課題と次の施策を、一緒に確認します。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-7">
     <p class="modal-label">作業 08</p>
     <h3 class="modal-title">サイトのバックアップ</h3>
     <p class="modal-lead">サイトのデータを、毎月バックアップします。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-8">
     <p class="modal-label">作業 09</p>
     <h3 class="modal-title">Googleビジネスプロフィール（MEO）の整備</h3>
     <p class="modal-lead">Googleマップで見つけてもらいやすくするため、写真・営業時間・投稿を整えます。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
   <template id="m-svc-9">
     <p class="modal-label">作業 10</p>
     <h3 class="modal-title">基本整備</h3>
     <p class="modal-lead">表示速度・スマホ対応・SSL（安全な通信）を調べ、整えます。</p>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれます。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">含まれます。</p></div>
+    </div>
   </template>
 
   <template id="m-renewal">
     <p class="modal-label">作業 03</p>
     <h3 class="modal-title">サイトのリニューアル/ページ新規作成</h3>
+    <div class="modal-plans">
+      <p class="modal-plans-head">プランごとの内容</p>
+      <div class="modal-plan is-off"><p class="modal-plan-name">運用サポート</p><p class="modal-plan-text">含まれません。</p></div>
+      <div class="modal-plan"><p class="modal-plan-name">運用パートナー</p><p class="modal-plan-text">月額内で対応します（追加費用なし）。</p></div>
+    </div>
     <ul class="modal-bullets">
-      <li>月額内で対応します。追加費用はかかりません。</li>
       <li>ただ、制作期間中は、運用・保守ができません。期間中に運用・保守を行う場合は、1回（ブログ投稿1本またはテキスト修正1回）あたり5,000円です。</li>
       <li>制作期間中の解約はできませんのでご了承ください。</li>
     </ul>
@@ -1406,12 +1474,12 @@
           slides.forEach(function (el, i) {
             var tab = document.createElement("button");
             tab.type = "button";
-            tab.textContent = el.getAttribute("data-industry");
+            tab.textContent = el.getAttribute("data-plan-name");
             tab.addEventListener("click", function () { show(i); });
             nav.appendChild(tab);
             tabs.push(tab);
           });
-          box.appendChild(nav);
+          box.insertBefore(nav, box.firstChild);
           var area = box.querySelector(".results");
           area.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; schedule(); } });
           area.addEventListener("pointerleave", function () { held = false; schedule(); });
